@@ -70,7 +70,7 @@ plot(mtcars)
 
 ```{r}
 library(readr)
-BX_Books <- read_delim("data/Archiv/BX-Books.csv", 
+BX_Books <- read_delim("data/BX-Books.csv.gz", 
     delim = ";", escape_double = FALSE, col_types = cols(`Year-Of-Publication` = col_integer(), 
         `Image-URL-S` = col_skip(), `Image-URL-M` = col_skip(), 
         `Image-URL-L` = col_skip()), trim_ws = TRUE)
@@ -124,7 +124,7 @@ BX_Books %>%
 
 ```{r}
 library(readr)
-BX_Users <- read_delim("data/Archiv/BX-Users.csv", 
+BX_Users <- read_delim("data/BX-Users.csv.gz", 
     delim = ";", escape_double = FALSE, col_types = cols(Age = col_integer()), 
     trim_ws = TRUE)
 ```
@@ -136,7 +136,7 @@ summary(BX_Users)
 Wichtige Beobachtungen aus dem Summary: 246.666 Nutzer, mittleres Alter 34.67 Jahre (Median: 32). Aber: das **Maximum liegt bei 244 Jahren** — ein klares Datenproblem, das bereinigt werden muss. Außerdem fehlen bei 97.797 Nutzern (~40%) die Altersangaben (NAs). Das ist eine typische Herausforderung bei realen Datensätzen.
 
 ```{r}
-BX_Book_Ratings <- read_delim("data/Archiv/BX-Book-Ratings.csv", 
+BX_Book_Ratings <- read_delim("data/BX-Book-Ratings.csv.gz", 
     delim = ";", escape_double = FALSE, col_types = cols(`Book-Rating` = col_integer()), 
     trim_ws = TRUE)
 

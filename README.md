@@ -9,7 +9,7 @@ Kursmaterial zum Seminar "Statistik für die Angewandte Forschung" an der HAW Ha
 | `Statistik_Seminar.qmd` | Folien aller Sitzungen (Quarto, Ausgabe als PowerPoint) |
 | `notebook.Rmd` | Notebook, das im Kurs live mitgeschrieben wird |
 | `titanic_beispiel.Rmd` | Beispiel für ein Referats-Notebook |
-| `data/` | Datensätze (`titanic.csv`, `Wohnungen_mit_Energieeffizienz.csv`) |
+| `data/` | Datensätze (`titanic.csv`, `Wohnungen_mit_Energieeffizienz.csv`, Book-Crossing als `BX-*.csv.gz`) |
 | `images/` | Abbildungen für die Folien |
 | `admin/` | Checkliste für die Referate |
 
@@ -59,15 +59,11 @@ rmarkdown::render("notebook.Rmd")            # erzeugt notebook.html
 rmarkdown::render("titanic_beispiel.Rmd")    # erzeugt titanic_beispiel.html
 ```
 
-## Book-Crossing-Daten für `notebook.Rmd`
+## Book-Crossing-Daten
 
-Der Abschnitt zu Sitzung 3 in `notebook.Rmd` liest den Book-Crossing-Datensatz (Ziegler et al., 2005) aus `data/Archiv/`:
+Der Abschnitt zu Sitzung 3 in `notebook.Rmd` nutzt den Book-Crossing-Datensatz. Die drei Dateien liegen gzip-komprimiert in `data/` (`BX-Books.csv.gz`, `BX-Users.csv.gz`, `BX-Book-Ratings.csv.gz`, zusammen rund 25 MB). `readr` liest sie direkt, Entpacken ist nicht nötig.
 
-- `data/Archiv/BX-Books.csv`
-- `data/Archiv/BX-Users.csv`
-- `data/Archiv/BX-Book-Ratings.csv`
-
-Die drei Dateien sind zusammen rund 120 MB groß und deshalb nicht Teil des Repositories. Sie müssen separat beschafft und in `data/Archiv/` abgelegt werden. Ohne sie läuft dieser Abschnitt nicht durch, alle anderen Abschnitte sind unabhängig davon.
+Quelle: Cai-Nicolas Ziegler, Sean M. McNee, Joseph A. Konstan, Georg Lausen: "Improving Recommendation Lists Through Topic Diversification", Proceedings of the 14th International World Wide Web Conference (WWW '05), 2005. Der Datensatz ist für Forschungszwecke frei nutzbar, wenn diese Quelle genannt wird.
 
 ## Prüfungsleistung
 
@@ -84,4 +80,4 @@ Weitere Materialien auf der [Homepage zu diesem Kurs](https://tom.alby.de/lehre/
 
 ## Lizenz
 
-Texte, Code und selbst erstellte Abbildungen stehen unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Abbildungen Dritter in `images/` sind davon ausgenommen, die Rechte liegen bei den jeweiligen Urhebern.
+Texte, Code und selbst erstellte Abbildungen stehen unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Abbildungen Dritter in `images/` und die Datensätze in `data/` sind davon ausgenommen, die Rechte liegen bei den jeweiligen Urhebern.
