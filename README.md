@@ -67,11 +67,60 @@ Quelle: Cai-Nicolas Ziegler, Sean M. McNee, Joseph A. Konstan, Georg Lausen: "Im
 
 ## Prüfungsleistung
 
-Die Prüfungsleistung ist ein Referat, das mit einem R-Notebook gehalten wird. Details stehen in den Folien zur ersten Sitzung und in `admin/checkliste_referate.pdf`.
+Im Stand dieser Folien ist die Prüfungsleistung ein Referat, das mit einem R-Notebook gehalten wird. Details stehen in den Folien zur ersten Sitzung und in `admin/checkliste_referate.pdf`.
 
-## Ressourcen
+In früheren Durchgängen war die Prüfungsleistung eine Hausarbeit als R-Markdown-Notebook. Die folgenden Unterlagen stammen aus dieser Form und lassen sich auf Referats-Notebooks übertragen.
 
-Weitere Materialien auf der [Homepage zu diesem Kurs](https://tom.alby.de/lehre/statistik-seminar/)
+### Checkliste vor der Abgabe
+
+- Das Notebook läuft vollständig durch: RStudio neu starten, Arbeitsumgebung leeren, alles ausführen. Fehler führen zu Punktabzug.
+- Keine absoluten Dateipfade
+- Abzugeben sind mindestens die geknittete HTML-Datei, die Rmd-Datei und die Daten, sofern sie nicht aus dem Netz geladen werden
+- Optional: Chat-Protokoll, falls ein Sprachmodell wie ChatGPT genutzt wurde
+
+### Bewertungskriterien Hausarbeit (100 Punkte)
+
+| Kriterium | Punkte |
+|-----------|--------|
+| Code-Ausführung | 10 |
+| Code-Kommentierung | 10 |
+| Dokumentation des Denkprozesses | 20 |
+| Verwendung der richtigen statistischen Methoden | 30 |
+| Genauigkeit der Code-Ergebnisse | 30 |
+
+Die Abstufungen je Kriterium und die Umrechnung von Punkten in Noten stehen auf der [Homepage zum Kurs](https://tom.alby.de/lehre/statistik-seminar/).
+
+### Beispiele und Vorlagen
+
+- [Beispiel-Hausarbeit, Master HU Berlin](https://tom.alby.de/analysis/hausarbeit.html)
+- [Beispiel-Hausarbeit, Bachelor HAW Hamburg](https://tom.alby.de/analysis/Hausarbeit_DoctorWho_Bachelor.html)
+- [Vorlage logistische Regression (.rmd)](https://tom.alby.de/wp-content/uploads/2024/06/logistic-regression.rmd)
+- `titanic_beispiel.Rmd` in diesem Repository
+
+## Weitere Materialien
+
+Die [Homepage zum Kurs](https://tom.alby.de/lehre/statistik-seminar/) bündelt die Materialien für Studierende.
+
+Interaktive Werkzeuge und Nachschlagen:
+
+- [Statistik- und Data-Science-Glossar](https://tom.alby.de/lehre/statistik-und-data-science-glossar/)
+- [Ablehnungsbereiche für Würfel-Mittelwerte](https://tom.alby.de/analysis/dice_rejection_regions.html)
+- [Chi-Quadrat-Test-Tool](https://tom.alby.de/analysis/chi_square_test_tool.html)
+- [Übersicht Datenvisualisierung](https://tom.alby.de/en/data-visualization-overview/)
+- [R Graph Gallery](https://r-graph-gallery.com)
+
+R, RStudio und tidyverse:
+
+- [R-Markdown-Cheat-Sheet](https://rstudio.github.io/cheatsheets/html/rmarkdown.html)
+- [dplyr-Cheat-Sheet](https://nyu-cdsc.github.io/learningr/assets/data-transformation.pdf)
+- [Beschreibung des Datensatzes nycflights23](https://cran.r-project.org/web/packages/nycflights23/nycflights23.pdf)
+- Video: [Hadley Wickham, "Express yourself with R"](https://www.youtube.com/watch?v=wki0BqlztCo)
+
+Videos zur Wiederholung:
+
+- [dplyr und tidyverse](https://www.youtube.com/watch?v=HWZ3bfP5aCQ)
+- [Tipps und Tricks zu R und RStudio](https://www.youtube.com/watch?v=WRvqBqblMQ4)
+- [Daten in RStudio importieren](https://www.youtube.com/watch?v=usjOD1xlBVU)
 
 ## Kontakt
 
