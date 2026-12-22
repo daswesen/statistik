@@ -3,16 +3,51 @@ title: "Statistik für die Angewandte Forschung"
 format:
   pptx:
     incremental: true
-    latex-auto-install: false
+    reference-doc: vorlage.pptx
+    fig-width: 9
+    fig-height: 4.6
+    fig-dpi: 200
+execute:
+  echo: false
+  warning: false
+  message: false
 date: now
 author: "Dr. Tom Alby"
 ---
 
 ```{r}
+#| include: false
 library(tidyverse)
+
+# Einheitliches Erscheinungsbild aller Grafiken im Deck
+farbe_akzent   <- "#1F3A5F"
+farbe_kontrast <- "#C8553D"
+farbe_neutral  <- "#9AA0A6"
+palette_kurs   <- c("#1F3A5F", "#C8553D", "#6B9AC4", "#E3B23C",
+                    "#5B8E7D", "#9AA0A6", "#8E6C8A", "#3B3B3B")
+
+theme_set(
+  theme_minimal(base_size = 16) +
+    theme(panel.grid.minor = element_blank(),
+          plot.title.position = "plot")
+)
+options(ggplot2.discrete.colour = palette_kurs,
+        ggplot2.discrete.fill   = palette_kurs)
+update_geom_defaults("point",  list(colour = farbe_akzent))
+update_geom_defaults("bar",    list(fill = farbe_akzent))
+update_geom_defaults("col",    list(fill = farbe_akzent))
+update_geom_defaults("smooth", list(colour = farbe_kontrast))
 ```
 
 # Sitzung 1: Einführung & Organisatorisches
+
+## Lernziele dieser Sitzung
+
+- Ablauf und Prüfungsleistung des Kurses kennen
+- Den Forschungsprozess in seinen Schritten beschreiben
+- Daten und Informationen unterscheiden
+- Das Skalenniveau eines Merkmals bestimmen
+- Deskriptive, inferenzielle und prognostische Fragestellungen einordnen
 
 ## Ziele dieser Veranstaltung
 
@@ -30,40 +65,27 @@ library(tidyverse)
 - Hypothesentests
 - Korrelationen
 
-## Übersicht der Sitzungen (1/2)
+## Übersicht der Sitzungen
 
-| Sitzung | Thema                                           |
-|---------|-------------------------------------------------|
-| 1       | Einführung & Organisatorisches                  |
-| 2       | Einführung in R                                 |
-| 3       | Deskriptive Statistik I – Lage- & Streuungsmaße |
-| 4       | Deskriptive Statistik II & Datenmanipulation    |
-| 5       | Streuungsmaße & Visualisierung                  |
-| 6       | Korrelation & Zusammenhangsmaße                 |
-| 7       | Inferenzstatistik light & Likert-Skalen         |
-
-## Übersicht der Sitzungen (2/2)
-
-| Sitzung | Thema                                      |
-|---------|--------------------------------------------|
-| 8       | Regression & Prinzipien der Visualisierung |
-| 9+      | Referate (nach Sitzung 8)                  |
-
-## Erwartungen und Interaktion
-
-- **Slido:** Interaktive Beteiligung über [Slido](https://app.sli.do)
-  - 16 Uhr: #68430031
-  - 18 Uhr: #68430032
+| Sitzung | Thema                                          |
+|---------|------------------------------------------------|
+| 1       | Einführung & Organisatorisches                 |
+| 2       | Einführung in R                                |
+| 3       | Datentransformation I                          |
+| 4       | Deskriptive Statistik & Datentransformation II |
+| 5       | Streuungsmaße & Visualisierung                 |
+| 6       | Korrelation & Zusammenhangsmaße                |
+| 7       | Inferenzstatistik & Hypothesentests            |
+| 8       | Regression & Prinzipien der Visualisierung     |
+| 9       | Kognitive Verzerrungen                         |
+| danach  | Referate                                       |
 
 ## Rules of Working
 
 - **Fragen:** Bitte unterbrechen Sie mich für Fragen
-- **Kontakt:** [tom\@alby.de](mailto:tom@alby.de)
-- **Sprechstunde:** <https://alby.link/talk2me>
 - **Moodle:** Einschreibeschlüssel: iLoveStats!
 - **Teilnahme:** Keine Anwesenheitspflicht, keine Präsenzpflicht, Online-Teilnahme via Teams möglich
 - Gruppen können online jederzeit gewechselt werden
-- Sessions als KI-Podcast?
 
 ## Prüfungsleistung
 
@@ -101,12 +123,12 @@ library(tidyverse)
 
 ## Let's start!
 
-![](images/marketoonist-big-data.png)
+![Quelle: Tom Fishburne, marketoonist.com](images/marketoonist-big-data.png)
 
 ## Der Forschungsprozess
 
 | Schritt | Frage | Beispiel |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | **1. Fragestellung** | Was will ich wissen? | Beeinflusst Schlafmangel die Prüfungsleistung? |
 | **2. Theorie & Hypothese** | Was erwarte ich? | Weniger Schlaf → schlechtere Noten |
 | **3. Datenerhebung** | Wie messe ich es? | Befragung von 80 Studierenden |
@@ -115,15 +137,16 @@ library(tidyverse)
 | **6. Interpretation** | Was bedeutet das? | Effektgröße, Einschränkungen |
 | **7. Kommunikation** | Wie berichte ich es? | Bachelorarbeit, Referat |
 
-## Wo hilft Ihnen dieser Kurs?
+## Der Kurs im Forschungsprozess
 
 | Schritt | Inhalt des Kurses |
-|------------------------------------|------------------------------------|
-| Datenaufbereitung | Sitzung 4 – Datenmanipulation mit R |
-| Analyse: beschreiben | Sitzungen 3–5 – Deskriptive Statistik & Visualisierung |
-| Analyse: testen | Sitzungen 7–13 – Inferenzstatistik, Tests, Regression |
-| Interpretation | Durchgehend: Effektgrößen, Voraussetzungen, Fehler |
-| Kommunikation | Sitzung 14 – Ergebnisse korrekt berichten |
+|----|----|
+| Datenaufbereitung | Sitzungen 3–4 – Datentransformation mit R |
+| Analyse: beschreiben | Sitzungen 4–5 – Deskriptive Statistik & Visualisierung |
+| Analyse: Zusammenhänge | Sitzung 6 – Korrelation |
+| Analyse: testen und modellieren | Sitzungen 7–8 – Hypothesentests, Regression |
+| Interpretation | Durchgehend: Effektgrößen, Voraussetzungen, Fehler; Sitzung 9 – Verzerrungen |
+| Kommunikation | Sitzung 8 – Visualisierung; Referate |
 
 ## Was sind Daten und Informationen?
 
@@ -141,48 +164,42 @@ library(tidyverse)
 
 ![](images/dikw-pyramid-removebg-preview.png)
 
-## Toms Pyramide
-
-![](images/tattoo.png)
-
 ## Daten oder Informationen?
 
 ![](images/daten-oder-informationen.png)
 
 ## Skalenniveau
 
-| Statistische Einheit / Merkmalsträger | Merkmal | Ausprägung | Typ / Skala | Erläuterung |
-|---------------|---------------|---------------|---------------|---------------|
-| n1 | Haarfarbe | Rot | Kategorial / nominalskaliert | Keine Abstände |
-| n1 | Postleitzahl | 22703 | Numerisch / nominalskaliert | Keine Abstände |
-| n1 | Schulabschluss | Abitur | Kategorial / ordinalskaliert | willkürliche Abstände |
-| Sport-Team A | Tabellenplatz | 7 | Numerisch / ordinalskaliert | willkürliche Abstände |
-| n1 | Körpertemperatur | 36,5°C. | Numerisch / intervallskaliert / kardinalskaliert | kein Nullpunkt |
-| n1 | Alter | 22 | Numerisch / verhältnisskal. / kardinalskaliert | keine Negativwerte |
+| Merkmalsträger | Merkmal | Ausprägung | Typ / Skala | Erläuterung |
+|----|----|----|----|----|
+| n1 | Haarfarbe | Rot | Kategorial, nominal | keine Abstände |
+| n1 | Postleitzahl | 22703 | Numerisch, nominal | keine Abstände |
+| n1 | Schulabschluss | Abitur | Kategorial, ordinal | willkürliche Abstände |
+| Sport-Team A | Tabellenplatz | 7 | Numerisch, ordinal | willkürliche Abstände |
+| n1 | Körpertemperatur | 36,5 °C | Numerisch, Intervall (kardinal) | kein Nullpunkt |
+| n1 | Alter | 22 | Numerisch, Verhältnis (kardinal) | keine Negativwerte |
 
 ## Skalenniveau am Beispiel
 
 | title | year | budget | avg_vote |
-|------------------|------------------|------------------|------------------|
+|----|----|----|----|
 | Miss Jerry | 1894 | NA | 5.9 |
 | The Story of the Kelly Gang | 1906 | \$ 2250 | 6.1 |
 | Den sorte drøm | 1911 | NA | 5.8 |
 | Cleopatra | 1912 | \$ 45000 | 5.2 |
 | L'Inferno | 1911 | NA | 7.0 |
-| From the Manger to the Cross; or, Jesus of Nazareth | 1912 | NA | 5.7 |
-| Madame DuBarry | 1919 | NA | 6.8 |
 | Quo Vadis? | 1913 | ITL 45000 | 6.2 |
 | Independenta Romaniei | 1912 | ROL 400000 | 6.7 |
 | Richard III | 1912 | \$ 30000 | 5.5 |
 
 ## Analytische Konzepte
 
-| Phase & Leitfrage | Statistisches Äquivalent | Beispiel‑Methoden / Tools |
-|------------------------|------------------------|------------------------|
-| **Rückblick – Was ist passiert?** | **Deskriptive Statistik** | Lage‑ & Streuungsmaße, Häufigkeiten, Balken‑/Liniendiagramme |
-| **Erkenntnis – Warum passiert es?** | **Explorative & inferenzielle Statistik** | Korrelation, t‑Test, ANOVA, χ²‑Test, Konfidenz­intervalle, Regressionsdiagnostik |
-| **Vorausschau – Was wird passieren?** | **Prognostische (inferenzielle) Modelle** | Lineare/Logistische Regression, Random Forest, Zeitreihen‑Forecasts, Konfidenz­intervalle für Prognosen |
-| **Vorausschau – Was muss passieren, damit es eintritt?** | **Präskriptive (inferenzielle) Verfahren** | Simulation (Monte‑Carlo), Lineare/Ganzzahl‑Optimierung, Entscheidungsbäume mit Unsicherheits‑Berücksichtigung |
+| Phase & Leitfrage | Statistisches Äquivalent | Beispielmethoden |
+|----|----|----|
+| **Rückblick – Was ist passiert?** | Deskriptive Statistik | Lage- & Streuungsmaße, Häufigkeiten, Diagramme |
+| **Erkenntnis – Warum passiert es?** | Explorative & inferenzielle Statistik | Korrelation, t-Test, ANOVA, χ²-Test, Konfidenzintervalle |
+| **Vorausschau – Was wird passieren?** | Prognostische Modelle | Lineare und logistische Regression, Zeitreihenprognosen |
+| **Vorausschau – Was muss passieren?** | Präskriptive Verfahren | Simulation, Optimierung, Entscheidungsbäume |
 
 ## Aufgabe zur nächsten Sitzung
 
@@ -317,12 +334,6 @@ library(tidyverse)              # jede Sitzung laden
 
 # Sitzung 3: Datentransformation I
 
-## Logistik
-
-- Wer ist nächste Woche überhaupt hier?
-- Referatstermine
-- Datensatz
-
 ## Lernziele dieser Sitzung
 
 - Datensätze importieren und in R einlesen
@@ -347,12 +358,18 @@ Beschreiben Sie die Schritte, um eine Tüte Gummibärchen nach Farben zu sortier
 
 ## Rohdaten transformieren und zusammenfassen
 
+::::: columns
+::: {.column width="45%"}
 ![](images/gummibaerchen.png)
+:::
 
+::: {.column width="55%"}
 - Öffne die Gummibärchentüte
 - Gruppiere die Gummibärchen nach Farbe
 - Zähle die Gummibärchen pro Farbe durch
 - Zugabe: Sortiere absteigend nach Häufigkeit
+:::
+:::::
 
 ## Rohdaten transformieren und zusammenfassen
 
@@ -394,11 +411,6 @@ arrange(summarise(group_by(flights, carrier), n = n()), desc(n))
 
 # Sitzung 4: Deskriptive Statistik & Datentransformation II
 
-## Logistik
-
-- Nächste Woche nur 1. Session
-- Die ersten Referate: Bitte Rücksprache wegen Datensatz
-
 ## Lernziele dieser Sitzung
 
 - Typische Datenfehler erkennen und beheben
@@ -409,7 +421,7 @@ arrange(summarise(group_by(flights, carrier), n = n()), desc(n))
 
 ## Typischer Ablauf einer Analyse
 
-![](images/CRISP-DM_Process_Diagram.png)
+![Quelle: Kenneth Jensen, Wikimedia Commons, CC BY-SA 3.0](images/CRISP-DM_Process_Diagram.png)
 
 ## Typische Fehler
 
@@ -422,7 +434,7 @@ arrange(summarise(group_by(flights, carrier), n = n()), desc(n))
 - Importieren Sie die beiden anderen Bücher-Datensätze
 - Achten Sie auf die richtigen Datentypen beim Import
 - Fällt Ihnen was auf bei den Altersangaben der Nutzer?
-- Überlegen Sie, was die verbindenden Spalten sind, mit denen die Datensätze miteiner verbunden werden könnten
+- Überlegen Sie, was die verbindenden Spalten sind, mit denen die Datensätze miteinander verbunden werden könnten
 
 ## Irgendwas stimmt mit dem Alter nicht
 
@@ -463,7 +475,7 @@ arrange(summarise(group_by(flights, carrier), n = n()), desc(n))
 
 ## Demo
 
-- Histogram mit ggplot
+- Histogramm mit ggplot
 
 ## Formparameter
 
@@ -487,7 +499,7 @@ arrange(summarise(group_by(flights, carrier), n = n()), desc(n))
 
 ## Warum Visualisierung auch wichtig ist: Anscombes Quartet
 
-![](images/Anscombe's_quartet_3.svg.png)
+![Quelle: Schutz, Wikimedia Commons, CC BY-SA 3.0](images/Anscombe's_quartet_3.svg.png)
 
 ## Let's talk about money
 
@@ -495,7 +507,7 @@ arrange(summarise(group_by(flights, carrier), n = n()), desc(n))
 
 ## Wie könnte man die Einkommensverteilung beschreiben?
 
-![](images/einkommensschichtung.png)
+![Quelle: Institut der deutschen Wirtschaft Köln; Daten: SOEP v32](images/einkommensschichtung.png)
 
 ## Im Durchschnitt haben Sie...
 
@@ -530,7 +542,7 @@ arrange(summarise(group_by(flights, carrier), n = n()), desc(n))
 ## Weitere Beispiele
 
 | Anwendungsgebiet | Kennzahlen | Nutzen |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | **Medizin** | Referenzwerte (z.B. Blutdruck, BMI) | Diagnostik, Risikoeinschätzung |
 | **Finanzmarkt** | Volatilität (Standardabweichung) | Risikobewertung von Anlagen |
 | **Qualitätssicherung** | Prozessfähigkeitsindizes (basierend auf σ) | Optimierung von Produktionsprozessen |
@@ -559,16 +571,16 @@ arrange(summarise(group_by(flights, carrier), n = n()), desc(n))
 
 ## Auch die MOPO...
 
-![](images/screenshot-2025-05-09.png)
+![Quelle: mopo.de, 8. Mai 2025](images/screenshot-2025-05-09.png)
 
 ## Typisch / ungewöhnlich / unmöglich
 
-![](images/hadlum.png)
+![Quelle: Hadlum ./. Hadlum (1949)](images/hadlum.png)
 
 ## Typische Anwendungsfälle
 
 | Kennzahl | Wichtig für... | Beispielanwendung |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | **Mittelwert** | Durchschnittswerte, Summenbetrachtungen | Durchschnittseinkommen einer Region |
 | **Median** | Typische Werte, robust gegen Ausreißer | Typisches Haushaltseinkommen |
 | **Standardabweichung** | Streuung, Qualitätskontrolle | Produktionsgenauigkeit in der Fertigung |
@@ -587,7 +599,7 @@ arrange(summarise(group_by(flights, carrier), n = n()), desc(n))
 
 ## Datensätze miteinander verbinden
 
-![](images/joins.png)
+![Quelle: Posit, Data Transformation Cheat Sheet (dplyr), CC BY-SA 4.0](images/joins.png)
 
 # Sitzung 5: Streuungsmaße & Visualisierung
 
@@ -633,27 +645,27 @@ Der Mittelwert allein reicht oft nicht aus:
 ## Varianz
 
 - Durchschnittliche quadratische Abweichung vom Mittelwert
-- Berechnung für Grundgesamtheit: $$\sigma^2 = \frac{1}{N} \sum_{i=1}^{N} (x_i - \mu)^2$$
-- Berechnung für Stichprobe (korrigierte Varianz): $$s^2 = \frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2$$
+- Grundgesamtheit: Summe der quadrierten Abweichungen, geteilt durch die Anzahl der Werte
+- Stichprobe: geteilt durch die Anzahl der Werte minus 1 (korrigierte Varianz)
 - Einheit: Quadrat der Einheit der Ursprungsdaten — schwer zu interpretieren
 - In R: `` var(`Book-Rating`) ``
 
 ## Standardabweichung
 
-![](images/Standard_deviation_diagram.svg.png)
+![Quelle: M. W. Toews, Wikimedia Commons, CC BY 2.5](images/Standard_deviation_diagram.svg.png)
 
 ## Standardabweichung
 
-- Wurzel aus der Varianz: Dieselbe Einheit wie die Ursprungsdaten
-- Berechnung für Grundgesamtheit: $$\sigma = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (x_i - \mu)^2}$$
-- Berechnung für Stichprobe: $$s = \sqrt{\frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2}$$
+- Wurzel aus der Varianz: dieselbe Einheit wie die Ursprungsdaten
+- Gibt an, wie weit die Werte typischerweise vom Mittelwert entfernt liegen
+- Wie bei der Varianz gibt es eine Fassung für die Grundgesamtheit und eine für die Stichprobe
 - In R: `` sd(`Book-Rating`) ``
 
-## Interpretation der Standardabweichung im Kontext der Normalverteilung
+## Standardabweichung und Normalverteilung
 
-- Bei normalverteilten Daten liegen ca. 68% der Werte innerhalb von μ ± σ (Mittelwert ± 1 Standardabweichung)
-- Ca. 95% der Werte liegen innerhalb von μ ± 2σ
-- Ca. 99,7% der Werte liegen innerhalb von μ ± 3σ ("Drei-Sigma-Regel")
+- Bei normalverteilten Daten liegen ca. 68% der Werte höchstens eine Standardabweichung vom Mittelwert entfernt
+- Ca. 95% der Werte liegen höchstens zwei Standardabweichungen entfernt
+- Ca. 99,7% der Werte liegen höchstens drei Standardabweichungen entfernt ("Drei-Sigma-Regel")
 
 ## Wie macht man das in R?
 
@@ -672,7 +684,7 @@ daten |>
 
 ## Boxplot
 
-![](images/Elements_of_a_boxplot.svg.png)
+![Quelle: Wikimedia Commons, Datei „Elements of a boxplot.svg“](images/Elements_of_a_boxplot.svg.png)
 
 ## Boxplot
 
@@ -738,7 +750,7 @@ daten |>
 ## Welche Visualisierung wann?
 
 | Visualisierung | Wann verwenden? |
-|------------------------------------|------------------------------------|
+|----|----|
 | Histogramm | Verteilung einer einzelnen Variable erkunden |
 | Density Plot | Verteilung glätten; mehrere Gruppen überlagert vergleichen |
 | Boxplot | Median, Quartile und Ausreißer auf einen Blick; Gruppenvergleich |
@@ -792,11 +804,11 @@ daten |>
 - Korrelation von Kausalität unterscheiden
 - Pearson-, Spearman- und Kendall-Korrelation situationsgerecht einsetzen
 - Korrelationsmatrizen erstellen und interpretieren
-- Typische Fallstricke (Scheinkorrelation, Simpson's Paradoxon) erkennen
+- Typische Fallstricke (Scheinkorrelation, Simpson-Paradoxon) erkennen
 
 ## Was ist eine Korrelation?
 
-![](images/1840_bachelors-degrees-awarded-in-library-science_correlates-with_google-searches-for-how-to-hide-a-body.png)
+![Quelle: Tyler Vigen, Spurious Correlations (tylervigen.com), CC BY 4.0](images/1840_bachelors-degrees-awarded-in-library-science_correlates-with_google-searches-for-how-to-hide-a-body.png)
 
 ## Was war zuerst da?
 
@@ -810,55 +822,45 @@ daten |>
 ## Von der Kovarianz zur Korrelation
 
 - **Kovarianz**: Unstandardisiertes Maß für gemeinsame Variation
-  - $\text{Cov}(X,Y) = \frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})$
+  - Weichen X und Y gleichzeitig in dieselbe Richtung von ihrem Mittelwert ab?
   - Problem: Der Wert hängt von den Einheiten ab — schwer zu interpretieren
 
 ## Pearson-Korrelation
 
-- Kovarianz ÷ Standardabweichungen beider Variablen: $$r = \frac{\text{Cov}(X,Y)}{s_X \cdot s_Y}$$
-- Wir verwenden $s$ (Stichprobe), nicht $\sigma$ (Population), denn wir analysieren keine Vollerhebung
+- Kovarianz, geteilt durch die Standardabweichungen beider Variablen
+- Wir verwenden die Standardabweichung der Stichprobe, denn wir analysieren keine Vollerhebung
 - Ergebnis: Wertebereich immer zwischen -1 und +1 → direkt vergleichbar
 
-## Pearson-Korrelation
+## Pearson-Korrelation: Voraussetzungen und Stärke
 
 - **Voraussetzungen**:
-
   - Lineare Beziehung
   - Normalverteilung der Variablen (für Hypothesentests)
   - Keine Ausreißer (starker Einfluss auf r)
-
-- **Interpretation der Stärke**:
-
-  - Schwach: \|r\| ≈ 0.1-0.3
-  - Mittel: \|r\| ≈ 0.3-0.5
-  - Stark: \|r\| \> 0.5
-
+- **Interpretation der Stärke** (Betrag von r):
+  - Schwach: etwa 0.1 bis 0.3
+  - Mittel: etwa 0.3 bis 0.5
+  - Stark: über 0.5
 - R-Code: `cor.test(daten$x, daten$y)`
 
-## Beispiel: Pearson-Korrelation
-
-Hängen Geschwindigkeit und Bremsweg zusammen?
+## Beispiel: Hängen Geschwindigkeit und Bremsweg zusammen?
 
 ```{r}
-plot(cars, main = "Geschwindigkeit vs. Bremsweg",
-     xlab = "Geschwindigkeit (mph)", ylab = "Bremsweg (ft)")
+ggplot(cars, aes(x = speed, y = dist)) +
+  geom_point(size = 3) +
+  labs(x = "Geschwindigkeit (mph)", y = "Bremsweg (ft)")
 ```
 
-## Beispiel: Pearson-Korrelation
+## Beispiel: Pearson-Korrelation in R
 
 ``` r
 cor.test(cars$speed, cars$dist)
 ```
 
-**Ergebnis:**
-
-| Kennzahl        | Wert           |
-|-----------------|----------------|
-| r (Korrelation) | **0.81**       |
-| p-Wert          | **\< 0.001**   |
-| 95%-KI          | \[0.68, 0.89\] |
-
-→ Starker positiver Zusammenhang — je schneller das Auto, desto länger der Bremsweg. Plausibel!
+- Korrelation r = **0.81**
+- p-Wert **\< 0.001**
+- 95%-Konfidenzintervall: \[0.68, 0.89\]
+- Starker positiver Zusammenhang: je schneller das Auto, desto länger der Bremsweg. Plausibel!
 
 ## Was ist eine monotone Beziehung?
 
@@ -872,25 +874,22 @@ cor.test(cars$speed, cars$dist)
 
 - **Nicht monoton**: Die Richtung wechselt irgendwo
   - Beispiel: Zufriedenheit steigt bis Mitte eines Films — und fällt dann wieder
+- Spearman funktioniert für alle monotonen Zusammenhänge, Pearson nur für *gerade* Linien
 
-. . .
-
-→ Spearman funktioniert für alle monotonen Zusammenhänge, Pearson nur für *gerade* Linien
-
-## Alternative Korrelationsmaße
+## Alternative Korrelationsmaße: Spearman
 
 - **Spearman-Rangkorrelation**: Für ordinale Daten oder monotone (aber nicht unbedingt lineare) Beziehungen
   - Idee: Nicht die Werte selbst vergleichen, sondern ihre **Rangplätze** (1., 2., 3., ...)
   - Robuster gegenüber Ausreißern
   - R-Code: `cor.test(daten$x, daten$y, method = "spearman")`
 
-## Alternative Korrelationsmaße
+## Alternative Korrelationsmaße: Kendall
 
 - **Kendall's Tau**: Alternative rangbasierte Korrelation
   - Idee: Vergleiche alle möglichen Paare von Beobachtungen, gehen sie in dieselbe Richtung?
   - *Konkordant*: Person A liest mehr UND bewertet höher als Person B → passt zusammen ✓
   - *Diskordant*: Person A liest mehr, bewertet aber niedriger als Person B → widerspricht ✗
-  - Tau = (konkordante − diskordante Paare) / alle Paare
+  - Tau: Überschuss der konkordanten über die diskordanten Paare, bezogen auf alle Paare
   - Robuster bei kleinen Stichproben
   - R-Code: `cor.test(daten$x, daten$y, method = "kendall")`
 
@@ -907,24 +906,25 @@ cor_matrix <- cor(mtcars)
 library(corrplot)
 
 # Korrelationen visualisieren
-corrplot(cor_matrix, method = "circle")
+corrplot(cor_matrix, method = "circle", tl.col = "black",
+         col = colorRampPalette(c(farbe_kontrast, "white", farbe_akzent))(200))
 ```
 
 ## Fallstricke und Fehlinterpretationen
 
 - **Scheinkorrelationen**: Effekt von Drittvariablen
 - **Nichtlineare Beziehungen**: Wenn r = 0 trotz starkem Zusammenhang
-- **Aggregationsprobleme**: Simpson's Paradoxon
+- **Aggregationsprobleme**: Simpson-Paradoxon
 - **Extremwerte und Ausreißer**: Starker Einfluss auf die Korrelation
 
-## Simpson’s Paradoxon: Studienplatzvergabe
+## Simpson-Paradoxon: Studienplatzvergabe gesamt
 
 | Geschlecht | Bewerbungen | Zugelassen | Annahmequote |
 |------------|-------------|------------|--------------|
 | Männer     | 1000        | 600        | 60%          |
 | Frauen     | 1000        | 500        | 50%          |
 
-## Simpson’s Paradoxon: Studienplatzvergabe
+## Simpson-Paradoxon: Studienplatzvergabe nach Fach
 
 | Fach                   | Geschlecht | Bewerbungen | Zugelassen | Annahmequote |
 |------------------------|------------|-------------|------------|--------------|
@@ -935,7 +935,7 @@ corrplot(cor_matrix, method = "circle")
 
 ## Fallbeispiel: Kriminalität in NYC
 
-![](images/Giuliani_crime_rate.png)
+![Quelle: Wikimedia Commons, Datei „Giuliani crime rate.png“](images/Giuliani_crime_rate.png)
 
 ## Wurden die Verbrecher erst gar nicht geboren?
 
@@ -943,7 +943,7 @@ corrplot(cor_matrix, method = "circle")
 
 ## War es das Blei im Benzin?
 
-![](images/blog_lead_crime_main_chart.png)
+![Quelle: Mother Jones (Kevin Drum, 2013); Daten: Rick Nevin, FBI Uniform Crime Reporting](images/blog_lead_crime_main_chart.png)
 
 ## Was war es denn nun?
 
@@ -952,16 +952,11 @@ corrplot(cor_matrix, method = "circle")
 ## Inter-Rater Reliability
 
 - **Definition**: Konsistenz zwischen verschiedenen Beurteilern
-
 - **Anwendungsbereiche**: Subjektive Bewertungen, medizinische Diagnosen, Content-Analysen
-
 - **Maße für kategoriale Daten**:
-
   - Cohen's Kappa (zwei Rater)
   - Fleiss' Kappa (mehr als zwei Rater)
-
 - **Maße für kontinuierliche Daten**:
-
   - Intraclass Correlation Coefficient (ICC)
 
 ## Visualisierung: Violinen-Diagramm
@@ -975,7 +970,7 @@ corrplot(cor_matrix, method = "circle")
 ## Übungsblock: Bücher-Datensatz
 
 1.  Erstellen Sie einen Scatter Plot: Alter (`Age`) vs. Bewertung (`Book-Rating`)
-2.  Berechnen Sie die Korrelation: `cor.test(books$Age, books$\`Book-Rating\`)\`
+2.  Berechnen Sie die Korrelation: ``cor.test(books$Age, books$`Book-Rating`)``
 3.  Versuchen Sie Spearman-Korrelation - unterscheidet sich das Ergebnis?
 4.  Was fällt Ihnen auf? Wie würden Sie das Ergebnis interpretieren?
 
@@ -1019,21 +1014,19 @@ corrplot(cor_matrix, method = "circle")
 ## Würfeln und der Zufall: Simulation
 
 ```{r}
-# Simulation des Zentralen Grenzwertsatzes
-n_samples <- 1000
-sample_means <- numeric(n_samples)
+# Simulation des Zentralen Grenzwertsatzes:
+# 1000 Stichproben mit je 30 Werten aus einer Gleichverteilung (nicht normalverteilt)
+set.seed(1)
+mittelwerte <- tibble(mittelwert = replicate(1000, mean(runif(30, min = 1, max = 6))))
 
-for(i in 1:n_samples) {
-  # Ziehe 30 Werte aus einer nicht-normalverteilten Grundgesamtheit
-  sample_data <- runif(30, min=1, max=6)  # Gleichverteilung
-  sample_means[i] <- mean(sample_data)
-}
-
-# Visualisierung der Verteilung der Stichprobenmittelwerte
-hist(sample_means, breaks=30, main="Verteilung der Stichprobenmittelwerte",
-     xlab="Mittelwert", probability=TRUE)
-curve(dnorm(x, mean=mean(sample_means), sd=sd(sample_means)), 
-      add=TRUE, col="red", lwd=2)
+# Verteilung der Stichprobenmittelwerte mit Normalverteilungskurve
+ggplot(mittelwerte, aes(x = mittelwert)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 30, colour = "white") +
+  stat_function(fun = dnorm,
+                args = list(mean = mean(mittelwerte$mittelwert),
+                            sd = sd(mittelwerte$mittelwert)),
+                colour = farbe_kontrast, linewidth = 1) +
+  labs(x = "Stichprobenmittelwert", y = "Dichte")
 ```
 
 ## Warum ist das wichtig?
@@ -1070,9 +1063,7 @@ curve(dnorm(x, mean=mean(sample_means), sd=sd(sample_means)),
 
 - Die **Stichprobenverteilung der Mittelwerte** zeigt: Wie stark Mittelwerte **zufällig schwanken**, selbst wenn H₀ stimmt
 - Diese Schwankung hat eine Streuung: den **Standardfehler (SE)**
-
-$$ SE = \frac{s}{\sqrt{n}} $$
-
+- Standardfehler: Standardabweichung der Stichprobe, geteilt durch die Wurzel der Stichprobengröße
 - Der t-Test prüft, ob der beobachtete Mittelwert **außerhalb** dieser erwarteten Schwankung liegt
 
 ## Der Standardfehler
@@ -1118,14 +1109,16 @@ t.test(würfe, mu = 3.5)
 
 ## Beispiel Moderna
 
-The trial enrolled 30,420 volunteers who were randomly assigned in a 1:1 ratio to receive either vaccine or placebo (15,210 participants in each group). More than 96% of participants received both injections, and 2.2% had evidence (serologic, virologic, or both) of SARS-CoV-2 infection at baseline. Symptomatic Covid-19 illness was confirmed in 185 participants in the placebo group (56.5 per 1000 person-years; 95% confidence interval \[CI\], 48.7 to 65.3) and in 11 participants in the mRNA-1273 group (3.3 per 1000 person-years; 95% CI, 1.7 to 6.0); vaccine efficacy was 94.1% (95% CI, 89.3 to 96.8%; P\<0.001).\[ Efficacy was similar across key secondary analyses, including assessment 14 days after the first dose, analyses that included participants who had evidence of SARS-CoV-2 infection at baseline, and analyses in participants 65 years of age or older. \[…\] Severe Covid-19 occurred in 30 participants, with one fatality; all 30 were in the placebo group.
+- 30.420 Freiwillige, zufällig 1:1 auf Impfstoff und Placebo verteilt (je 15.210)
+- Symptomatische Covid-19-Erkrankung: 185 Fälle in der Placebogruppe, 11 in der Impfstoffgruppe
+- Wirksamkeit: 94,1 % (95%-Konfidenzintervall 89,3 bis 96,8 %; p \< 0,001)
+- Schwere Verläufe: 30 Fälle, alle in der Placebogruppe
+- Quelle: Baden et al. (2021), New England Journal of Medicine 384, 403–416
 
 ## Konfidenzintervalle
 
 - **Definition**: Bereich, der mit einer bestimmten Wahrscheinlichkeit den wahren Parameter enthält
-
 - **Interpretation**: Was bedeutet ein 95%-Konfidenzintervall?
-
 - **Zusammenhang mit Hypothesentests**: Enthält ein 95%-KI den Wert der Nullhypothese?
 
 ## Experimentelles Design
@@ -1147,12 +1140,12 @@ The trial enrolled 30,420 volunteers who were randomly assigned in a 1:1 ratio t
 ## Das statistische Problem
 
 - Ziel: Testen, ob der Mittelwert von Proben vom Sollwert abweicht.
-- Normalformel: $$\frac{\bar{x} - \mu}{\sigma / \sqrt{n}}$$
-- → funktioniert nur, wenn **σ** (Standardabweichung der Grundgesamtheit) bekannt ist.
+- Übliche Teststatistik: Abweichung vom Sollwert, gemessen in Standardfehlern
+- Sie funktioniert nur, wenn **σ** (Standardabweichung der Grundgesamtheit) bekannt ist.
 
 ## Das statistische Problem: Gossets Lösung
 
-- Bei kleinen n musste Gosset stattdessen **s** (Stichprobenstandardabweichung) verwenden: $$\frac{\bar{x} - \mu}{s / \sqrt{n}}$$
+- Bei kleinen n musste Gosset stattdessen **s** (Stichprobenstandardabweichung) verwenden
 - Folge: Diese Teststatistik **folgt nicht mehr der Normalverteilung**.
 
 ## Die Lösung
@@ -1171,33 +1164,28 @@ The trial enrolled 30,420 volunteers who were randomly assigned in a 1:1 ratio t
 ## Visualisierung unterschiedlicher t-Verteilungen
 
 ```{r}
-    # Vergleich von t-Verteilungen mit unterschiedlichen Freiheitsgraden
-    x <- seq(-4, 4, length.out = 1000)
-    y_normal <- dnorm(x)
-    y_t1 <- dt(x, df = 1)  # 1 Freiheitsgrad
-    y_t5 <- dt(x, df = 5)  # 5 Freiheitsgrade
-    y_t30 <- dt(x, df = 30)  # 30 Freiheitsgrade
+# Vergleich von t-Verteilungen mit unterschiedlichen Freiheitsgraden
+t_daten <- tibble(x = seq(-4, 4, length.out = 400)) |>
+  mutate(`Normalverteilung` = dnorm(x),
+         `t (df = 1)`  = dt(x, df = 1),
+         `t (df = 5)`  = dt(x, df = 5),
+         `t (df = 30)` = dt(x, df = 30)) |>
+  pivot_longer(-x, names_to = "Verteilung", values_to = "Dichte")
 
-    plot(x, y_normal, type="l", lwd=2, col="black", 
-         main="t-Verteilungen im Vergleich zur Normalverteilung",
-         xlab="x", ylab="Wahrscheinlichkeitsdichte")
-    lines(x, y_t1, lwd=2, col="red")
-    lines(x, y_t5, lwd=2, col="blue")
-    lines(x, y_t30, lwd=2, col="green")
-    legend("topright", 
-           legend=c("Normalverteilung", "t (df=1)", "t (df=5)", "t (df=30)"),
-           col=c("black", "red", "blue", "green"), lwd=2)
+ggplot(t_daten, aes(x = x, y = Dichte, colour = Verteilung)) +
+  geom_line(linewidth = 1) +
+  labs(x = "x", y = "Wahrscheinlichkeitsdichte", colour = NULL)
 ```
 
 ## Freiheitsgrade (Degrees of Freedom, df)
 
 - Anzahl der **unabhängigen Informationen**, die zur Schätzung einer Größe verfügbar sind.
-- Bei der Berechnung der **Stichprobenvarianz** geht 1 Freiheitsgrad verloren: \[ df = n - 1 \] (weil der Mittelwert bereits aus den Daten berechnet wurde)
+- Bei der Berechnung der **Stichprobenvarianz** geht 1 Freiheitsgrad verloren, weil der Mittelwert bereits aus den Daten berechnet wurde
 - Freiheitsgrade bestimmen die **Form der t-Verteilung**:
   - Wenige df → **dickere Randbereiche**
   - Viele df → t-Verteilung nähert sich der **Normalverteilung**
 
-## Freiheitsgrade (Degrees of Freedom, df)
+## Wofür braucht man Freiheitsgrade?
 
 - Freiheitsgrade sind wichtig für:
   - Auswahl des richtigen **kritischen t-Werts**
@@ -1206,26 +1194,13 @@ The trial enrolled 30,420 volunteers who were randomly assigned in a 1:1 ratio t
 ## Arten von t-Tests
 
 - **Einstichproben-t-Test**: Vergleich mit bekanntem oder hypothetischem Wert
-  - Anwendungsbeispiel: Entspricht der mittlere Blutzuckerwert einer Patientengruppe dem Normalwert?
-  - Formel: $t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}$
-
-## Arten von t-Tests
-
+  - Beispiel: Entspricht der mittlere Blutzuckerwert einer Patientengruppe dem Normalwert?
 - **Zweistichproben-t-Test (unabhängig)**: Vergleich zweier unabhängiger Gruppen
-  - Anwendungsbeispiel: Unterscheiden sich die Testergebnisse zweier unterschiedlicher Lernmethoden?
-  - Formel bei gleichen Varianzen: $t = \frac{\bar{x}_1 - \bar{x}_2}{s_p \sqrt{\frac{1}{n_1} + \frac{1}{n_2}}}$
-
-## Arten von t-Tests
-
+  - Beispiel: Unterscheiden sich die Testergebnisse zweier Lernmethoden?
 - **Gepaarter t-Test (abhängig)**: Vergleich verbundener Messungen
-  - Anwendungsbeispiel: Vor-Nach-Vergleich einer Intervention
-  - Formel: $t = \frac{\bar{d}}{s_d / \sqrt{n}}$
-
-## Arten von t-Tests
-
-- **Welch-Test**: Variante für ungleiche Varianzen
-  - Anwendungsbeispiel: Wenn die Streuung in beiden Gruppen deutlich unterschiedlich ist
-  - Angepasste Freiheitsgrade
+  - Beispiel: Vor-Nach-Vergleich einer Intervention
+- **Welch-Test**: Variante für ungleiche Varianzen, mit angepassten Freiheitsgraden
+  - Beispiel: Die Streuung ist in beiden Gruppen deutlich unterschiedlich
 
 ## Voraussetzungen der t-Tests
 
@@ -1254,7 +1229,7 @@ The trial enrolled 30,420 volunteers who were randomly assigned in a 1:1 ratio t
 - **Power (1-β)**: Wahrscheinlichkeit, einen tatsächlich vorhandenen Effekt zu entdecken
 - **Balanceakt**: Abwägung zwischen α und β
 
-## Spezifität (1-**α)** und Sensitivität (1-**β)**
+## Spezifität (1 − α) und Sensitivität (1 − β)
 
 ![](images/corona.png)
 
@@ -1266,7 +1241,7 @@ t = 3.45, p = 0.001 → "Signifikant!"
 
 **Aber wie groß ist der Unterschied wirklich?**
 
-**Cohen's d Formel:** $$d = \frac{\bar{x}_1 - \bar{x}_2}{s_{pooled}}$$
+**Cohen's d:** Unterschied der Mittelwerte, geteilt durch die gemeinsame Standardabweichung
 
 ## Interpretation nach Cohen
 
@@ -1295,12 +1270,10 @@ t = 3.45, p = 0.001 → "Signifikant!"
 ## Exkurs: Likert — Mittelwert oder Median?
 
 | Ansatz | Argument | Wann? |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Mittelwert | Praktisch, weit verbreitet, erlaubt t-Test | Bei mindestens 5 Stufen, annähernd symmetrisch |
 | Median | Korrekt für ordinale Daten | Wenn Verteilung schief, kleine Stichproben |
 | Strikt ordinal | Theoretisch sauber | Wenn man auf Nummer sicher gehen will |
-
-**→ In der Praxis: Mittelwert ist akzeptiert, wenn explizit begründet**
 
 ## Exkurs: Likert in R
 
@@ -1315,9 +1288,9 @@ tabelle |>
 mean(umfrage$zufriedenheit, na.rm = TRUE)
 ```
 
-→ Wichtiger als die Wahl: konsequent sein und begründen!
+→ In der Praxis ist der Mittelwert akzeptiert, wenn er begründet wird. Wichtiger als die Wahl: konsequent sein!
 
-## Welcher Test für welche Daten?
+## Welcher Test für welche Daten? (Wiederholung Sitzung 6)
 
 | Variable 1 | Variable 2 | Methode                                 |
 |------------|------------|-----------------------------------------|
@@ -1325,17 +1298,12 @@ mean(umfrage$zufriedenheit, na.rm = TRUE)
 | Kategorie  | Zahl       | t-Test (2 Gruppen) / ANOVA (3+ Gruppen) |
 | Zahl       | Zahl       | Korrelation / Regression                |
 
-**→ Wiederholung: Entscheidungsbaum aus Sitzung 6**
-
 ## Exkurs: Chi-Quadrat-Test
 
 - **Wann?** Wenn beide Variablen kategorial sind (z.B. Geschlecht × Studienfach)
 - **Frage:** Sind zwei kategoriale Variablen voneinander unabhängig?
 - **Idee:** Vergleiche, wie oft etwas *beobachtet* wurde vs. wie oft man es *erwarten* würde, wenn es keinen Zusammenhang gibt
-
-$$\chi^2 = \sum \frac{(O - E)^2}{E}$$
-
-→ Große Abweichung zwischen beobachtet (O) und erwartet (E) → großes χ² → Hinweis auf Zusammenhang
+- Große Abweichung zwischen beobachtet und erwartet → großes χ² → Hinweis auf Zusammenhang
 
 ## Exkurs: Chi-Quadrat-Test in R
 
@@ -1363,10 +1331,8 @@ chisq.test(tabelle)
 ## Exkurs: ANOVA — Idee
 
 - **Idee**: Vergleicht die Varianz *zwischen* den Gruppen mit der Varianz *innerhalb* der Gruppen
-
-$$F = \frac{\text{Varianz zwischen Gruppen}}{\text{Varianz innerhalb der Gruppen}}$$
-
-→ Großes F → Gruppen unterscheiden sich stärker als durch Zufall zu erwarten
+- Der F-Wert setzt beide ins Verhältnis
+- Großes F → Gruppen unterscheiden sich stärker als durch Zufall zu erwarten
 
 ## Exkurs: ANOVA in R
 
@@ -1395,18 +1361,15 @@ TukeyHSD(ergebnis)
 - Verstehen, wann man logistische statt linearer Regression braucht
 - Grundprinzipien guter Visualisierung kennen und anwenden
 
-------------------------------------------------------------------------
-
 ## Einstieg: Wie viel Miete ist zu viel?
 
-Sie wollen nach Berlin ziehen und finden 100 Wohnungsanzeigen. Dort stehen jeweils Wohnfläche (qm) und Miete (Euro). \> \> **Frage:** Kann man aus der Wohnfläche den Mietpreis vorhersagen?
+Sie wollen nach Berlin ziehen und finden 100 Wohnungsanzeigen. Dort stehen jeweils Wohnfläche (qm) und Miete (Euro).
 
-------------------------------------------------------------------------
+**Frage:** Kann man aus der Wohnfläche den Mietpreis vorhersagen?
 
 ## Erste Visualisierung: Streudiagramm
 
 ```{r}
-
 # Beispiel-Datensatz für Wohnungen erzeugen
 wohnungen <- data.frame(
   flaeche = c(30, 45, 60, 70, 80, 90, 100, 110, 120),
@@ -1414,24 +1377,30 @@ wohnungen <- data.frame(
 )
 
 ggplot(wohnungen, aes(x = flaeche, y = miete)) +
-  geom_point() +
-  #geom_smooth(method = "lm", se = FALSE) +
-  theme_minimal()
+  geom_point(size = 3) +
+  labs(x = "Fläche (m²)", y = "Miete (€)")
 ```
-
-------------------------------------------------------------------------
 
 ## Das Modell dahinter: Lineare Regression
 
-$$\hat{Y} = \beta_0 + \beta_1 \cdot X + \varepsilon$$
+Eine Gerade beschreibt den Zusammenhang zwischen X (Fläche) und Y (Miete):
 
-- $\beta_0$: Startwert (Y bei X = 0)
-- $\beta_1$: Steigung (Zunahme von Y bei 1 Einheit mehr X)
-- $\varepsilon$: "Fehler" – das, was das Modell nicht erklärt
+- Startwert (Achsenabschnitt): Y bei X = 0
+- Steigung: Zunahme von Y bei 1 Einheit mehr X
+- Fehler: das, was das Modell nicht erklärt
 
-------------------------------------------------------------------------
+## Zweite Visualisierung: Streudiagramm mit Regressionslinie
 
-```{r message=FALSE}
+```{r}
+ggplot(wohnungen, aes(x = flaeche, y = miete)) +
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(x = "Fläche (m²)", y = "Miete (€)")
+```
+
+## Wie es genau funktioniert: Abstände zur Geraden minimieren
+
+```{r}
 # Modell berechnen
 modell <- lm(miete ~ flaeche, data = wohnungen)
 
@@ -1440,47 +1409,17 @@ wohnungen$vorhergesagt <- predict(modell)
 
 # Plot mit Residuenlinien
 ggplot(wohnungen, aes(x = flaeche, y = miete)) +
-  geom_point() +
-  geom_smooth(method = "lm", se = FALSE, color = "blue") +
+  geom_smooth(method = "lm", se = FALSE, colour = farbe_akzent) +
   geom_segment(aes(x = flaeche, xend = flaeche,
                    y = miete, yend = vorhergesagt),
-               color = "red") +
-  theme_minimal()
+               colour = farbe_kontrast, linewidth = 1) +
+  geom_point(size = 3) +
+  labs(x = "Fläche (m²)", y = "Miete (€)")
 ```
-
-------------------------------------------------------------------------
-
-## Wie es genau funktioniert
-
-------------------------------------------------------------------------
-
-## Zweite Visualisierung: Streudiagramm mit Regressionslinie
-
-```{r warning=FALSE, message=FALSE}
-
-# Beispiel-Datensatz für Wohnungen erzeugen
-wohnungen <- data.frame(
-  flaeche = c(30, 45, 60, 70, 80, 90, 100, 110, 120),
-  miete = c(450, 600, 720, 850, 1000, 1150, 1250, 1400, 1550)
-)
-
-ggplot(wohnungen, aes(x = flaeche, y = miete)) +
-  geom_point() +
-  geom_smooth(method = "lm", se = FALSE) +
-  theme_minimal()
-```
-
-------------------------------------------------------------------------
 
 ## R-Code zur Modellschätzung
 
 ![](images/regression-ausgabe.png)
-
-```{r echo=FALSE}
-modell <- lm(miete ~ flaeche, data = wohnungen)
-```
-
-------------------------------------------------------------------------
 
 ## Modellgüte: Wie gut passt die Gerade?
 
@@ -1488,23 +1427,17 @@ modell <- lm(miete ~ flaeche, data = wohnungen)
 - Beispiel: R² = 0.99 → 99% der Mietunterschiede durch Fläche erklärbar
 - Residuenplot prüfen: Gibt es systematische Fehler?
 
-------------------------------------------------------------------------
-
-## Residuenplot - Erwartung: Punkte gleichmäßig um die Nulllinie verteilt
+## Residuenplot: Punkte sollten gleichmäßig um die Nulllinie liegen
 
 ```{r}
 ggplot(data.frame(fitted = fitted(modell), residuals = residuals(modell)),
        aes(x = fitted, y = residuals)) +
-  geom_point() +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "red") +
-  theme_minimal()
+  geom_point(size = 3) +
+  geom_hline(yintercept = 0, linetype = "dashed", colour = farbe_kontrast) +
+  labs(x = "Vorhergesagte Miete (€)", y = "Residuum (€)")
 ```
 
-------------------------------------------------------------------------
-
 ## Aber ist die Fläche wirklich die einzige unabhängige Variable?
-
-------------------------------------------------------------------------
 
 ## Visualisierung der Daten
 
@@ -1514,20 +1447,16 @@ Wohnungen_mit_Energieeffizienz <- read_csv("data/Wohnungen_mit_Energieeffizienz.
 
 ```{r}
 ggplot(Wohnungen_mit_Energieeffizienz, aes(x = flaeche, y = miete, color = factor(saniert))) +
-  geom_point(alpha = 0.7) +
-  labs(color = "Saniert", x = "Fläche (m²)", y = "Miete (€)") +
-  theme_minimal()
+  geom_point(alpha = 0.7, size = 2.5) +
+  labs(color = "Saniert", x = "Fläche (m²)", y = "Miete (€)")
 ```
-
-------------------------------------------------------------------------
 
 ## Welchen Einfluss hat die Energieeffizienzklasse?
 
 ```{r}
 ggplot(Wohnungen_mit_Energieeffizienz, aes(x = energieeffizienz, y = miete)) +
-  geom_boxplot(fill = "lightblue") +
-  labs(x = "Energieeffizienzklasse", y = "Miete (€)") +
-  theme_minimal()
+  geom_boxplot(fill = farbe_neutral, alpha = 0.4) +
+  labs(x = "Energieeffizienzklasse", y = "Miete (€)")
 ```
 
 ## Einfluss von Fläche und Energieeffizienz auf Miete
@@ -1536,22 +1465,20 @@ ggplot(Wohnungen_mit_Energieeffizienz, aes(x = energieeffizienz, y = miete)) +
 ggplot(Wohnungen_mit_Energieeffizienz, aes(x = flaeche, y = miete)) +
   geom_point(alpha = 0.6) +
   facet_wrap(~ energieeffizienz) +
-  theme_minimal()
+  labs(x = "Fläche (m²)", y = "Miete (€)")
 ```
 
-## Der Output
+## Das Modell mit mehreren Variablen in R
 
 ```{r}
-
-model <- lm(miete ~ flaeche + saniert + energieeffizienz, data = Wohnungen_mit_Energieeffizienz)
-#summary(model)
+#| echo: true
+model <- lm(miete ~ flaeche + saniert + energieeffizienz,
+            data = Wohnungen_mit_Energieeffizienz)
 ```
-
-------------------------------------------------------------------------
 
 ## Die Ausgabe von summary(model)
 
-![](images/logit.png)
+![](images/multiple-regression-ausgabe.png)
 
 ## Wie funktioniert das mit der Linie mit mehr als zwei Variablen?
 
@@ -1577,7 +1504,7 @@ s3d <- scatterplot3d(wohnungen$flaeche, wohnungen$saniert, wohnungen$miete,
                      ylab = "Saniert (0 = nein, 1 = ja)",
                      zlab = "Miete (€)",
                      pch = 16,
-                     color = "blue",
+                     color = farbe_akzent,
                      angle = 55,
                      main = "Lineare Regression mit drei Variablen")
 
@@ -1589,10 +1516,8 @@ gitter <- expand.grid(
 gitter$miete <- predict(modell, newdata = gitter)
 
 # Regressionsfläche als Linien zeichnen
-s3d$plane3d(modell, draw_polygon = TRUE, polygon_args = list(col = rgb(0.1, 0.5, 0.1, 0.3)))
+s3d$plane3d(modell, draw_polygon = TRUE, polygon_args = list(col = adjustcolor(farbe_kontrast, alpha.f = 0.3)))
 ```
-
-------------------------------------------------------------------------
 
 ## Und wenn die Frage nur "ja oder nein" ist?
 
@@ -1603,8 +1528,6 @@ s3d$plane3d(modell, draw_polygon = TRUE, polygon_args = list(col = rgb(0.1, 0.5,
   - Bricht jemand das Studium ab?
   - Überlebt ein Passagier den Untergang der Titanic?
 - Dafür gibt es die **logistische Regression**
-
-------------------------------------------------------------------------
 
 ## Unser Beispiel: Die Titanic
 
@@ -1617,8 +1540,6 @@ s3d$plane3d(modell, draw_polygon = TRUE, polygon_args = list(col = rgb(0.1, 0.5,
 titanic <- read.csv2("data/titanic.csv")
 ```
 
-------------------------------------------------------------------------
-
 ## Erster Versuch: einfach wieder eine Gerade?
 
 ```{r}
@@ -1626,13 +1547,10 @@ titanic <- read.csv2("data/titanic.csv")
 #| warning: false
 ggplot(titanic, aes(x = fare, y = survived)) +
   geom_point(alpha = 0.2) +
-  geom_smooth(method = "lm", se = FALSE, color = "red") +
+  geom_smooth(method = "lm", se = FALSE) +
   geom_hline(yintercept = c(0, 1), linetype = "dashed") +
-  labs(x = "Ticketpreis (£)", y = "Überlebt (0/1)") +
-  theme_minimal()
+  labs(x = "Ticketpreis (£)", y = "Überlebt (0/1)")
 ```
-
-------------------------------------------------------------------------
 
 ## Warum die Gerade hier nicht funktioniert
 
@@ -1640,8 +1558,6 @@ ggplot(titanic, aes(x = fare, y = survived)) +
 - Beim teuersten Ticket (£512) sagt sie **1,48** vorher
 - Eine Überlebenswahrscheinlichkeit von 148 %?
 - Wir brauchen etwas, das **immer zwischen 0 und 1** bleibt
-
-------------------------------------------------------------------------
 
 ## Die Lösung: eine S-Kurve
 
@@ -1651,13 +1567,10 @@ ggplot(titanic, aes(x = fare, y = survived)) +
 ggplot(titanic, aes(x = fare, y = survived)) +
   geom_point(alpha = 0.2) +
   geom_smooth(method = "glm", method.args = list(family = "binomial"),
-              se = FALSE, color = "blue") +
+              se = FALSE) +
   geom_hline(yintercept = c(0, 1), linetype = "dashed") +
-  labs(x = "Ticketpreis (£)", y = "Überlebenswahrscheinlichkeit") +
-  theme_minimal()
+  labs(x = "Ticketpreis (£)", y = "Überlebenswahrscheinlichkeit")
 ```
-
-------------------------------------------------------------------------
 
 ## Das ist die logistische Regression
 
@@ -1674,15 +1587,9 @@ modell <- glm(survived ~ age + sex + factor(pclass),
 
 - Aus `lm()` wird `glm()` plus `family = binomial` – das war's
 
-------------------------------------------------------------------------
-
-<!-- Screenshot stammt aus der Kaggle-Version des Datensatzes (großgeschriebene Variablennamen) -->
-
 ## Die Ausgabe von summary(modell)
 
-![](images/titanic-logit.png)
-
-------------------------------------------------------------------------
+![Screenshot aus der Kaggle-Version des Datensatzes, daher großgeschriebene Variablennamen](images/titanic-logit.png)
 
 ## Interpretation ohne viel Mathe
 
@@ -1692,8 +1599,6 @@ modell <- glm(survived ~ age + sex + factor(pclass),
 - `age` negativ → Ältere überlebten seltener
 - "Frauen und Kinder zuerst" – die Daten bestätigen es
 - Wie groß die Effekte genau sind (Odds Ratios): Selbststudium für Neugierige
-
-------------------------------------------------------------------------
 
 ## Konkrete Vorhersagen mit predict()
 
@@ -1708,15 +1613,11 @@ neue_passagiere <- data.frame(
 predict(modell, newdata = neue_passagiere, type = "response")
 ```
 
-------------------------------------------------------------------------
-
 ## Was sagt uns das Modell?
 
 - 30-jährige Frau, 1. Klasse: ca. **92 %** Überlebenswahrscheinlichkeit
 - 30-jähriger Mann, 3. Klasse: ca. **9 %**
 - Aus den Koeffizienten werden konkrete Wahrscheinlichkeiten – das ist die Stärke des Modells
-
-------------------------------------------------------------------------
 
 ## Linear oder logistisch?
 
@@ -1725,8 +1626,6 @@ predict(modell, newdata = neue_passagiere, type = "response")
 | Zielvariable | Zahl (z. B. Miete)  | ja/nein (z. B. überlebt)      |
 | Ergebnis     | vorhergesagter Wert | Wahrscheinlichkeit (0–1)      |
 | R-Funktion   | `lm()`              | `glm(..., family = binomial)` |
-
-------------------------------------------------------------------------
 
 ## Datenvisualisierung: Lernziele
 
@@ -1737,11 +1636,11 @@ predict(modell, newdata = neue_passagiere, type = "response")
 
 ## Warum Datenvisualisierung?
 
-The greatest value of a picture is when it forces us to notice what we never expected to see. (John Tukey)
+> "The greatest value of a picture is when it forces us to notice what we never expected to see." (John Tukey)
 
 ## Warum Datenvisualisierung, Teil 2
 
-![](images/Anscombe's_quartet_3.svg.png)
+![Quelle: Schutz, Wikimedia Commons, CC BY-SA 3.0](images/Anscombe's_quartet_3.svg.png)
 
 ## 5 wichtige Schritte
 
@@ -1752,9 +1651,9 @@ The greatest value of a picture is when it forces us to notice what we never exp
 
 ## 5 wichtige Schritte
 
-2.  Welche ist das passendste Visualierung?
+2.  Welche Visualisierung passt am besten?
     - Ein oder zwei Zahlen, die im Fokus stehen? =\> Text!
-    - Liniendiagramme für continuous data
+    - Liniendiagramme für kontinuierliche Daten
     - Säulendiagramme für kategoriale Daten, müssen bei 0 anfangen
     - Die Beziehungen der Daten untereinander bestimmen die Visualisierung, sofern Sie mehr als eine Variable haben
     - Vermeiden Sie Tortendiagramme, Donuts, 3D, zweite Y-Achsen
@@ -1917,12 +1816,11 @@ airline_delays <- flights %>%
   summarise(mean_delay = mean(arr_delay, na.rm = TRUE)) %>%
   left_join(airlines, by = "carrier") %>%
   arrange(mean_delay)
-farben <- ifelse(airline_delays$carrier == "G4", "#B22222", "#AAAAAA")
+farben <- ifelse(airline_delays$carrier == "G4", farbe_kontrast, farbe_neutral)
 ggplot(airline_delays, aes(x = reorder(name, mean_delay), y = mean_delay)) +
   geom_col(fill = farben) +
   coord_flip() +
-  labs(title = "", x = "", y = "mean arrival delay (min.)") +
-  theme_minimal() +
+  labs(x = NULL, y = "Mittlere Ankunftsverspätung (Min.)") +
   theme(
     panel.grid.major.y = element_blank(),
     panel.grid.minor.y = element_blank()
@@ -1931,7 +1829,7 @@ ggplot(airline_delays, aes(x = reorder(name, mean_delay), y = mean_delay)) +
 
 ## Wie identifiziert man das richtige Diagramm?
 
-![](images/overview.png)
+![Quelle: Tom Alby, Data Visualization Overview](images/overview.png)
 
 ## Scatter Plot / Streudiagramm
 
@@ -1956,8 +1854,6 @@ scatter_data <- data.frame(x = rnorm(100), y = rnorm(100),
 scatter_data$y <- scatter_data$y + scatter_data$x - 0.7 + rnorm(100, 0, 0.5)
 ggplot(scatter_data, aes(x = x, y = y, color = gruppe)) +
   geom_point(size = 3, alpha = 0.7) +
-  scale_color_brewer(palette = "Set1") +
-  theme_minimal() +
   labs(x = "Variable X", y = "Variable Y", color = "Gruppe")
 ```
 :::
@@ -1992,10 +1888,10 @@ cormat <- round(cor(sim_data), 2)
 melted_cormat <- melt(cormat)
 ggplot(melted_cormat, aes(x = Var1, y = Var2, fill = value)) +
   geom_tile(color = "white") +
-  scale_fill_gradient2(low = "firebrick", high = "steelblue", mid = "white",
+  scale_fill_gradient2(low = farbe_kontrast, high = farbe_akzent, mid = "white",
                      midpoint = 0, limit = c(-1,1)) +
   geom_text(aes(label = round(value, 2)), color = "black", size = 3) +
-  theme_minimal() + coord_equal() + labs(fill = "Korrelation")
+  coord_equal() + labs(x = NULL, y = NULL, fill = "Korrelation")
 ```
 :::
 :::::
@@ -2058,8 +1954,7 @@ ggplot(sankey_data, aes(axis1 = Quelle, axis2 = Ziel, y = Wert)) +
   geom_alluvium(aes(fill = Quelle), width = 1/3) +
   geom_stratum(width = 1/3, fill = "grey80", color = "grey50") +
   geom_text(stat = "stratum", aes(label = after_stat(stratum))) +
-  scale_fill_brewer(palette = "Set1") +
-  theme_minimal() + labs(x = NULL, y = NULL) +
+  labs(x = NULL, y = NULL) +
   theme(legend.position = "none", axis.text.y = element_blank(),
         axis.ticks = element_blank())
 ```
@@ -2088,8 +1983,8 @@ hbar_data <- data.frame(
                 "Kategorie C", "Kategorie D", "Kategorie E"),
   wert = c(85, 72, 56, 41, 25))
 ggplot(hbar_data, aes(x = reorder(kategorie, wert), y = wert)) +
-  geom_bar(stat = "identity", fill = "steelblue") +
-  coord_flip() + theme_minimal() + labs(x = NULL, y = "Wert") +
+  geom_bar(stat = "identity") +
+  coord_flip() + labs(x = NULL, y = "Wert") +
   geom_text(aes(label = wert), hjust = -0.2) +
   ylim(0, max(hbar_data$wert) * 1.15)
 ```
@@ -2116,10 +2011,9 @@ library(ggplot2)
 column_data <- data.frame(
   kategorie = factor(c("A", "B", "C", "D", "E"), levels = c("A", "B", "C", "D", "E")),
   wert = c(85, 72, 56, 41, 25))
-ggplot(column_data, aes(x = kategorie, y = wert, fill = kategorie)) +
+ggplot(column_data, aes(x = kategorie, y = wert)) +
   geom_bar(stat = "identity", width = 0.7) +
-  scale_fill_brewer(palette = "Set2") + theme_minimal() +
-  labs(x = NULL, y = "Wert") + theme(legend.position = "none") +
+  labs(x = NULL, y = "Wert") +
   geom_text(aes(label = wert), vjust = -0.5) +
   ylim(0, max(column_data$wert) * 1.1)
 ```
@@ -2128,13 +2022,13 @@ ggplot(column_data, aes(x = kategorie, y = wert, fill = kategorie)) +
 
 ## Vergleich: Horizontal vs. Vertical Bar Charts
 
-| Feature | Horizontal | Vertical |
-|------------------------|------------------------|------------------------|
-| Best for | Long category labels, many items | Time-based or logical progression |
-| Readability | Easier when labels are long | Requires rotation for long labels |
-| Use case | Rankings, survey responses | Trends over time, grouped comparisons |
-| Scan direction | Left to right | Bottom to top |
-| Visual space | Efficient for many categories | Better for fewer, high-impact bars |
+| Merkmal | Horizontal | Vertikal |
+|----|----|----|
+| Geeignet für | Lange Beschriftungen, viele Kategorien | Zeitliche oder logische Abfolge |
+| Lesbarkeit | Gut bei langen Beschriftungen | Lange Beschriftungen müssen gedreht werden |
+| Anwendung | Rankings, Umfrageergebnisse | Entwicklungen über Zeit, gruppierte Vergleiche |
+| Leserichtung | Von links nach rechts | Von unten nach oben |
+| Platzbedarf | Effizient bei vielen Kategorien | Besser bei wenigen, wichtigen Balken |
 
 ## Diverging Bars
 
@@ -2158,8 +2052,8 @@ diverging_data <- data.frame(
   value = c(5, -2, 8, -3, 6, -1, 4, -7))
 ggplot(diverging_data, aes(x = category, y = value, fill = value > 0)) +
   geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("firebrick", "steelblue"), guide = "none") +
-  coord_flip() + theme_minimal() + labs(y = "Abweichung vom Mittelwert")
+  scale_fill_manual(values = c(farbe_kontrast, farbe_akzent), guide = "none") +
+  coord_flip() + labs(x = NULL, y = "Abweichung vom Mittelwert")
 ```
 :::
 :::::
@@ -2185,10 +2079,10 @@ lollipop_data <- data.frame(
   category = factor(LETTERS[1:8], levels = LETTERS[8:1]),
   value = c(5, -2, 8, -3, 6, -1, 4, -7))
 ggplot(lollipop_data, aes(x = category, y = value, color = value > 0)) +
-  geom_segment(aes(y = 0, x = category, yend = value, xend = category), color = "grey") +
+  geom_segment(aes(y = 0, x = category, yend = value, xend = category), color = farbe_neutral) +
   geom_point(size = 3) +
-  scale_color_manual(values = c("firebrick", "steelblue"), guide = "none") +
-  coord_flip() + theme_minimal() + labs(y = "Abweichung vom Mittelwert")
+  scale_color_manual(values = c(farbe_kontrast, farbe_akzent), guide = "none") +
+  coord_flip() + labs(x = NULL, y = "Abweichung vom Mittelwert")
 ```
 :::
 :::::
@@ -2214,8 +2108,8 @@ set.seed(123)
 hist_data <- data.frame(
   value = c(rnorm(400, mean = 5, sd = 1), rnorm(100, mean = 8, sd = 0.5)))
 ggplot(hist_data, aes(x = value)) +
-  geom_histogram(bins = 30, fill = "steelblue", color = "white") +
-  theme_minimal() + labs(y = "Häufigkeit")
+  geom_histogram(bins = 30, color = "white") +
+  labs(x = "Wert", y = "Häufigkeit")
 ```
 :::
 :::::
@@ -2242,14 +2136,14 @@ box_data <- data.frame(
   category = rep(c("A", "B", "C", "D"), each = 100),
   value = c(rnorm(100, mean = 5, sd = 1), rnorm(100, mean = 7, sd = 1.5),
             rnorm(100, mean = 4, sd = 0.8), rnorm(100, mean = 6, sd = 2)))
-ggplot(box_data, aes(x = category, y = value, fill = category)) +
-  geom_boxplot() +
-  scale_fill_brewer(palette = "Set2", guide = "none") + theme_minimal()
+ggplot(box_data, aes(x = category, y = value)) +
+  geom_boxplot(fill = farbe_neutral, alpha = 0.4) +
+  labs(x = "Kategorie", y = "Wert")
 ```
 :::
 :::::
 
-## Boxplot mit unseren Verspätungsdaten
+## Boxplot: Ankunftsverspätungen nach Fluggesellschaft
 
 ```{r}
 library(nycflights23)
@@ -2261,15 +2155,13 @@ carrier_order <- delay_data %>%
   group_by(carrier, name) %>%
   summarise(median_delay = median(arr_delay, na.rm = TRUE), .groups = "drop") %>%
   arrange(median_delay)
-delay_data$color <- ifelse(delay_data$carrier == "G4", "#B22222", "#AAAAAA")
+delay_data$color <- ifelse(delay_data$carrier == "G4", farbe_kontrast, farbe_neutral)
 ggplot(delay_data, aes(x = factor(name, levels = carrier_order$name), y = arr_delay)) +
   geom_boxplot(aes(fill = color), outlier.shape = NA, varwidth = TRUE) +
   coord_flip() +
   scale_fill_identity() +
   scale_y_continuous(limits = c(-50, 150)) +
-  labs(title = "Verteilung der Ankunftsverspätungen nach Fluggesellschaft",
-       x = "", y = "arrival delay (min.)") +
-  theme_minimal() +
+  labs(x = NULL, y = "Ankunftsverspätung (Min.)") +
   theme(panel.grid.major.y = element_blank(), panel.grid.minor.y = element_blank())
 ```
 
@@ -2295,10 +2187,10 @@ violin_data <- data.frame(
   category = rep(c("A", "B", "C"), each = 100),
   value = c(c(rnorm(50, 5, 1), rnorm(50, 8, 0.5)),
             rnorm(100, 7, 1.5), rnorm(100, 6, 0.7)))
-ggplot(violin_data, aes(x = category, y = value, fill = category)) +
-  geom_violin(alpha = 0.7) +
-  geom_boxplot(width = 0.2, fill = "white", alpha = 0.7) +
-  scale_fill_brewer(palette = "Set2", guide = "none") + theme_minimal()
+ggplot(violin_data, aes(x = category, y = value)) +
+  geom_violin(fill = farbe_neutral, alpha = 0.4) +
+  geom_boxplot(width = 0.2, fill = "white") +
+  labs(x = "Kategorie", y = "Wert")
 ```
 :::
 :::::
@@ -2344,7 +2236,9 @@ area_data <- data.frame(
   value = c(10:20 + rnorm(11, 0, 1), 20:30 - rnorm(11, 0, 1),
             15:25 + rnorm(11, 0, 2), 25:35 + rnorm(11, 0, 1.5)))
 ggplot(area_data, aes(x = year, y = value, fill = category)) +
-  geom_area() + scale_fill_brewer(palette = "Set2") + theme_minimal()
+  geom_area() +
+  scale_x_continuous(breaks = seq(2010, 2020, 5)) +
+  labs(x = "Jahr", y = "Wert", fill = "Kategorie")
 ```
 :::
 :::::
@@ -2375,8 +2269,9 @@ area100_data <- data.frame(
             15:25 + rnorm(11, 0, 2), 25:35 + rnorm(11, 0, 1.5)))
 ggplot(area100_data, aes(x = year, y = value, fill = category)) +
   geom_area(position = "fill") +
+  scale_x_continuous(breaks = seq(2010, 2020, 5)) +
   scale_y_continuous(labels = scales::percent) +
-  scale_fill_brewer(palette = "Set2") + theme_minimal() + labs(y = "Anteil")
+  labs(x = "Jahr", y = "Anteil", fill = "Kategorie")
 ```
 :::
 :::::
@@ -2412,10 +2307,11 @@ waterfall_data <- data.frame(
 ggplot(waterfall_data, aes(x = stage, y = value, fill = type)) +
   geom_rect(aes(x = stage, xmin = as.numeric(stage) - 0.4,
                 xmax = as.numeric(stage) + 0.4,
-                ymin = pmin(start, end), ymax = pmax(start, end)), color = "black") +
-  scale_fill_manual(values = c("in" = "steelblue", "out" = "firebrick", "total" = "darkgrey"),
+                ymin = ifelse(type == "total", 0, pmin(start, end)),
+                ymax = pmax(start, end))) +
+  scale_fill_manual(values = c("in" = farbe_akzent, "out" = farbe_kontrast, "total" = farbe_neutral),
                     guide = "none") +
-  theme_minimal() + labs(y = "Wert")
+  labs(x = NULL, y = "Wert")
 ```
 :::
 :::::
@@ -2442,8 +2338,9 @@ n <- 10
 heatmap_data <- expand.grid(x = 1:n, y = 1:n)
 heatmap_data$value <- matrix(rnorm(n^2), n, n)[cbind(heatmap_data$x, heatmap_data$y)]
 ggplot(heatmap_data, aes(x = x, y = y, fill = value)) +
-  geom_tile() + scale_fill_viridis_c() + theme_minimal() +
-  coord_equal() + labs(x = "", y = "")
+  geom_tile() +
+  scale_fill_gradient2(low = farbe_kontrast, high = farbe_akzent, mid = "white", midpoint = 0) +
+  coord_equal() + labs(x = NULL, y = NULL, fill = "Wert")
 ```
 :::
 :::::
@@ -2473,14 +2370,14 @@ treemap_data <- data.frame(
 ggplot(treemap_data, aes(area = value, fill = category, label = subcategory)) +
   geom_treemap() +
   geom_treemap_text(color = "white", fontface = "bold") +
-  scale_fill_brewer(palette = "Set2") + theme_void()
+  theme_void() + theme(legend.position = "none")
 ```
 :::
 :::::
 
-## Treemap
+## Treemap: Beispiel
 
-![](images/treemap.png)
+![Quelle: finviz.com](images/treemap.png)
 
 ## Nein, Sie verwenden bitte keine Pie Charts!
 
@@ -2488,19 +2385,21 @@ ggplot(treemap_data, aes(area = value, fill = category, label = subcategory)) +
 
 # Sitzung 9: Kognitive Verzerrungen
 
+## Lernziele dieser Sitzung
+
+- Typische Verzerrungen im Denken, in der Erhebung und in der Auswertung benennen
+- Verzerrungen an Beispielen aus der Praxis erkennen
+- Eigene Analysen mit einer Checkliste kritisch prüfen
+
 ## Bestätigungsfehler
 
 **Was ist es?**
 
 Man sucht, interpretiert und erinnert Informationen bevorzugt so, dass sie die eigene Ausgangshypothese bestätigen.
 
-. . .
-
 **Beispiel**
 
 Eine Bibliothekarin glaubt, dass Nutzer:innen keine Schulungen brauchen – und notiert nur die Fälle, in denen Suchen auf Anhieb klappen.
-
-------------------------------------------------------------------------
 
 ## Ankereffekt
 
@@ -2508,13 +2407,9 @@ Eine Bibliothekarin glaubt, dass Nutzer:innen keine Schulungen brauchen – und 
 
 Der erste genannte Wert (der »Anker«) beeinflusst alle nachfolgenden Schätzungen unverhältnismäßig stark.
 
-. . .
-
 **Beispiel**
 
 Im Nutzerbefragungsbogen steht als Einstiegsfrage: »Nutzen Sie das Archiv mehr als 10× pro Monat?« – folgende Angaben orientieren sich an dieser Zahl.
-
-------------------------------------------------------------------------
 
 ## Verfügbarkeitsheuristik
 
@@ -2522,13 +2417,9 @@ Im Nutzerbefragungsbogen steht als Einstiegsfrage: »Nutzen Sie das Archiv mehr 
 
 Leicht erinnerbare Ereignisse werden als häufiger oder wahrscheinlicher eingeschätzt als statistisch gerechtfertigt.
 
-. . .
-
 **Beispiel**
 
 Weil zuletzt drei Titelseiten über Datenpannen erschienen, überschätzen Mitarbeitende das tatsächliche Risiko eines Angriffs auf das eigene System.
-
-------------------------------------------------------------------------
 
 ## Rückschaufehler
 
@@ -2536,17 +2427,13 @@ Weil zuletzt drei Titelseiten über Datenpannen erschienen, überschätzen Mitar
 
 Nach Bekanntwerden eines Ergebnisses glaubt man, es von Anfang an gewusst zu haben (»Ich hab's doch gesagt!«).
 
-. . .
-
 **Beispiel**
 
 Nach dem Rückgang der Printausleihe um 40 % sind alle überzeugt, den Trend schon vor Jahren vorhergesagt zu haben.
 
-------------------------------------------------------------------------
-
 ## Survivorship Bias
 
-![](images/Survivorship-bias.svg.png)
+![Quelle: Martin Grandjean, McGeddon, Cameron Moll, Wikimedia Commons, CC BY-SA 4.0](images/Survivorship-bias.svg.png)
 
 ## Survivorship Bias
 
@@ -2554,13 +2441,9 @@ Nach dem Rückgang der Printausleihe um 40 % sind alle überzeugt, den Trend sch
 
 Nur die »Überlebenden« eines Prozesses werden analysiert; die ausgesonderten Fälle bleiben unsichtbar.
 
-. . .
-
 **Beispiel**
 
 Studie zu »erfolgreichen Open-Access-Zeitschriften« – die Dutzende Journals, die nach zwei Jahren eingestellt wurden, tauchen in der Analyse nicht auf.
-
-------------------------------------------------------------------------
 
 ## Selektionsbias
 
@@ -2568,13 +2451,9 @@ Studie zu »erfolgreichen Open-Access-Zeitschriften« – die Dutzende Journals,
 
 Die Stichprobe repräsentiert die Grundgesamtheit nicht systematisch – bestimmte Gruppen sind über- oder unterrepräsentiert.
 
-. . .
-
 **Beispiel**
 
 Eine Online-Umfrage zur Bibliotheksnutzung erreicht nur internetaffine Personen unter 40; ältere Nutzer:innen ohne Smartphone fehlen komplett.
-
-------------------------------------------------------------------------
 
 ## Nonresponse Bias
 
@@ -2582,13 +2461,9 @@ Eine Online-Umfrage zur Bibliotheksnutzung erreicht nur internetaffine Personen 
 
 Die Personen, die nicht antworten, unterscheiden sich systematisch von denen, die antworten – das Ergebnis ist verzerrt.
 
-. . .
-
 **Beispiel**
 
 Zufriedene Bibliotheksbesucher:innen füllen den Feedback-Bogen seltener aus als unzufriedene; die Auswertung zeigt ein zu negatives Bild.
-
-------------------------------------------------------------------------
 
 ## Recall Bias
 
@@ -2596,13 +2471,9 @@ Zufriedene Bibliotheksbesucher:innen füllen den Feedback-Bogen seltener aus als
 
 Befragte erinnern sich selektiv oder ungenau, was zu systematischen Fehlern in retrospektiven Erhebungen führt.
 
-. . .
-
 **Beispiel**
 
 Befragte unterschätzen, wie oft sie eine Datenbank im vergangenen Monat genutzt haben – tatsächliche Logins laut Serverlog liegen doppelt so hoch.
-
-------------------------------------------------------------------------
 
 ## P-Hacking
 
@@ -2610,13 +2481,9 @@ Befragte unterschätzen, wie oft sie eine Datenbank im vergangenen Monat genutzt
 
 So lange verschiedene Tests, Variablen oder Subgruppen ausprobieren, bis ein signifikantes Ergebnis (p \< 0,05) erscheint – dann nur dieses berichten.
 
-. . .
-
 **Beispiel**
 
 Von 20 getesteten Schlagwortkombinationen zeigt eine zufällig p = 0,04 – diese wird veröffentlicht, die anderen 19 Versuche nicht erwähnt.
-
-------------------------------------------------------------------------
 
 ## HARKing
 
@@ -2624,13 +2491,9 @@ Von 20 getesteten Schlagwortkombinationen zeigt eine zufällig p = 0,04 – dies
 
 **H**ypothesizing **A**fter **R**esults are **K**nown: Eine Hypothese wird erst nach dem Sehen der Daten formuliert, aber als ursprünglich geplant ausgegeben.
 
-. . .
-
 **Beispiel**
 
 Nach Auswertung der Nutzungsdaten fällt ein Muster auf – dieses wird nachträglich als »Forschungsfrage« in den Bericht hineingeschrieben.
-
-------------------------------------------------------------------------
 
 ## Overfitting
 
@@ -2638,13 +2501,9 @@ Nach Auswertung der Nutzungsdaten fällt ein Muster auf – dieses wird nachträ
 
 Ein Modell passt sich so stark an die Trainingsdaten an, dass es auf neuen Daten versagt – es lernt Rauschen statt Muster.
 
-. . .
-
 **Beispiel**
 
 Ein Empfehlungsalgorithmus für Bibliotheksmedien erzielt 95 % Treffsicherheit auf historischen Daten, empfiehlt Neuzugängen aber nur Klassiker aus dem Vorjahr.
-
-------------------------------------------------------------------------
 
 ## Omitted Variable Bias
 
@@ -2652,13 +2511,9 @@ Ein Empfehlungsalgorithmus für Bibliotheksmedien erzielt 95 % Treffsicherheit a
 
 Eine wichtige Einflussvariable fehlt im Modell – der geschätzte Effekt anderer Variablen wird dadurch verzerrt.
 
-. . .
-
 **Beispiel**
 
 Studie zeigt: Mehr Bibliotheksbesuche → bessere Noten. Aber »Lernmotivation« fehlt als Variable; sie erklärt beides.
-
-------------------------------------------------------------------------
 
 ## Cherry Picking
 
@@ -2666,13 +2521,9 @@ Studie zeigt: Mehr Bibliotheksbesuche → bessere Noten. Aber »Lernmotivation«
 
 Nur die Datenpunkte oder Zeiträume werden gezeigt, die die gewünschte These stützen – ungünstige Daten werden verschwiegen.
 
-. . .
-
 **Beispiel**
 
 Der Jahresbericht zeigt den Ausleihzeitraum Oktober–Dezember – in dem traditionell die höchsten Zahlen anfallen. Der schwache Sommer bleibt unerwähnt.
-
-------------------------------------------------------------------------
 
 ## Abgeschnittene Y-Achse
 
@@ -2680,27 +2531,19 @@ Der Jahresbericht zeigt den Ausleihzeitraum Oktober–Dezember – in dem tradit
 
 Die Y-Achse beginnt nicht bei null, sodass kleine Unterschiede dramatisch groß wirken.
 
-. . .
-
 **Beispiel**
 
 Ein Balkendiagramm beginnt bei 9.800 statt 0 – ein Unterschied von 50 Ausleihen sieht aus wie eine Verdoppelung.
 
-------------------------------------------------------------------------
-
-## Simpsons Paradoxon
+## Simpson-Paradoxon
 
 **Was ist es?**
 
 Ein Trend, der in allen Teilgruppen gilt, verschwindet oder kehrt sich um, wenn die Gruppen zusammengefasst werden.
 
-. . .
-
 **Beispiel**
 
 Datenbankschulungen wirken bei Erst- und Drittsemestern separat positiv auf die Recherchegüte – aggregiert sieht man keinen Effekt, weil Drittsemester seltener teilnehmen.
-
-------------------------------------------------------------------------
 
 ## Ökologischer Fehlschluss
 
@@ -2708,13 +2551,9 @@ Datenbankschulungen wirken bei Erst- und Drittsemestern separat positiv auf die 
 
 Aus Gruppenmerkmalen werden unzulässig Schlüsse auf Individuen gezogen.
 
-. . .
-
 **Beispiel**
 
 Stadtteile mit hoher Bibliotheksdichte haben niedrigere Arbeitslosigkeit → Schluss: Bibliotheksnutzer:innen sind seltener arbeitslos. Falsch.
-
-------------------------------------------------------------------------
 
 ## Publikationsbias
 
@@ -2722,13 +2561,9 @@ Stadtteile mit hoher Bibliotheksdichte haben niedrigere Arbeitslosigkeit → Sch
 
 Positive oder signifikante Ergebnisse werden häufiger veröffentlicht als Null-Ergebnisse – das publizierte Bild ist systematisch schiefer als die Realität.
 
-. . .
-
 **Beispiel**
 
 Meta-Analyse zur Wirksamkeit von Informationskompetenz-Schulungen findet kaum Studien ohne Effekt – obwohl viele solcher Studien durchgeführt, aber nie eingereicht wurden.
-
-------------------------------------------------------------------------
 
 ## Messfehler-Verzerrung
 
@@ -2736,13 +2571,9 @@ Meta-Analyse zur Wirksamkeit von Informationskompetenz-Schulungen findet kaum St
 
 Systematische Fehler im Messinstrument führen dazu, dass die Realität konstant über- oder unterschätzt wird.
 
-. . .
-
 **Beispiel**
 
 Der Zähler am Bibliothekseingang erfasst nur Eintretende, nicht Austretende – Doppelzählungen bei Drehkreuz-Pannen verzerren alle Besuchsstatistiken.
-
-------------------------------------------------------------------------
 
 ## Framing-Effekt
 
@@ -2750,13 +2581,9 @@ Der Zähler am Bibliothekseingang erfasst nur Eintretende, nicht Austretende –
 
 Identische Information führt zu unterschiedlichen Entscheidungen, je nachdem wie sie präsentiert wird.
 
-. . .
-
 **Beispiel**
 
 »90 % der Anfragen werden beantwortet« klingt besser als »1 von 10 Anfragen bleibt unbeantwortet« – obwohl es dieselbe Aussage ist.
-
-------------------------------------------------------------------------
 
 ## Checkliste vor jeder Analyse
 

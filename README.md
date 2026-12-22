@@ -8,15 +8,16 @@ Stand: Sommersemester 2026. Das Repository wird nicht weiter aktualisiert.
 
 | Pfad | Inhalt |
 |------|--------|
-| `Statistik_Seminar.qmd` | Folien aller Sitzungen (Quarto, Ausgabe als PowerPoint) |
-| `notebook.Rmd` | Notebook, das im Kurs live mitgeschrieben wird |
+| `Statistik_Seminar.pptx` | Fertige Folien aller Sitzungen zum Herunterladen |
+| `Statistik_Seminar.qmd` | Quelle der Folien (Quarto, Ausgabe als PowerPoint) |
+| `vorlage.pptx` | Foliendesign (Reference-Doc für Quarto); wird mit `admin/vorlage_bauen.py` erzeugt |
 | `titanic_beispiel.Rmd` | Beispiel für ein Referats-Notebook |
 | `logistische_regression.Rmd` | Notebook zur logistischen Regression (Titanic-Daten) |
 | `data/` | Datensätze (`titanic.csv`, `Wohnungen_mit_Energieeffizienz.csv`, Book-Crossing als `BX-*.csv.gz`) |
 | `images/` | Abbildungen für die Folien |
-| `admin/` | Checkliste für die Referate |
+| `admin/` | Checkliste für die Referate, Skript für das Foliendesign |
 
-Gerenderte Dateien (`.pptx`, `.html`) liegen nicht im Repository, sie werden aus den Quellen erzeugt.
+Die HTML-Ausgaben der Notebooks liegen nicht im Repository, sie werden aus den Quellen erzeugt.
 
 ## Sitzungen
 
@@ -47,7 +48,7 @@ Gerenderte Dateien (`.pptx`, `.html`) liegen nicht im Repository, sie werden aus
 
 ```r
 install.packages(c("tidyverse", "knitr", "rmarkdown", "broom", "scales",
-                   "corrplot", "rstatix", "reshape2", "scatterplot3d",
+                   "corrplot", "reshape2", "scatterplot3d",
                    "ggalluvial", "treemapify", "titanic", "nycflights23", "pROC"))
 ```
 
@@ -58,14 +59,13 @@ quarto render Statistik_Seminar.qmd          # erzeugt Statistik_Seminar.pptx
 ```
 
 ```r
-rmarkdown::render("notebook.Rmd")            # erzeugt notebook.html
 rmarkdown::render("titanic_beispiel.Rmd")    # erzeugt titanic_beispiel.html
 rmarkdown::render("logistische_regression.Rmd")
 ```
 
 ## Book-Crossing-Daten
 
-`notebook.Rmd` nutzt in den Abschnitten zu Sitzung 3, 5 und 7 den Book-Crossing-Datensatz. Die drei Dateien liegen gzip-komprimiert in `data/` (`BX-Books.csv.gz`, `BX-Users.csv.gz`, `BX-Book-Ratings.csv.gz`, zusammen rund 25 MB). `readr` liest sie direkt, Entpacken ist nicht nötig.
+Demos und Übungen ab Sitzung 3 arbeiten mit dem Bücher-Datensatz (Book-Crossing). Die drei Dateien liegen gzip-komprimiert in `data/` (`BX-Books.csv.gz`, `BX-Users.csv.gz`, `BX-Book-Ratings.csv.gz`, zusammen rund 25 MB). `readr` liest sie direkt, Entpacken ist nicht nötig.
 
 Quelle: Cai-Nicolas Ziegler, Sean M. McNee, Joseph A. Konstan, Georg Lausen: "Improving Recommendation Lists Through Topic Diversification", Proceedings of the 14th International World Wide Web Conference (WWW '05), 2005. Der Datensatz ist für Forschungszwecke frei nutzbar, wenn diese Quelle genannt wird.
 

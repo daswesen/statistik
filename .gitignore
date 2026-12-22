@@ -12,6 +12,8 @@ statistik.Rproj
 
 # Build-Ergebnisse (werden aus .qmd / .Rmd erzeugt)
 *.pptx
+!vorlage.pptx
+!Statistik_Seminar.pptx
 *.html
 *.pdf
 !admin/*.pdf
