@@ -65,7 +65,7 @@ rmarkdown::render("logistische_regression.Rmd")
 
 ## Book-Crossing-Daten
 
-Der Abschnitt zu Sitzung 3 in `notebook.Rmd` nutzt den Book-Crossing-Datensatz. Die drei Dateien liegen gzip-komprimiert in `data/` (`BX-Books.csv.gz`, `BX-Users.csv.gz`, `BX-Book-Ratings.csv.gz`, zusammen rund 25 MB). `readr` liest sie direkt, Entpacken ist nicht nötig.
+`notebook.Rmd` nutzt in den Abschnitten zu Sitzung 3, 5 und 7 den Book-Crossing-Datensatz. Die drei Dateien liegen gzip-komprimiert in `data/` (`BX-Books.csv.gz`, `BX-Users.csv.gz`, `BX-Book-Ratings.csv.gz`, zusammen rund 25 MB). `readr` liest sie direkt, Entpacken ist nicht nötig.
 
 Quelle: Cai-Nicolas Ziegler, Sean M. McNee, Joseph A. Konstan, Georg Lausen: "Improving Recommendation Lists Through Topic Diversification", Proceedings of the 14th International World Wide Web Conference (WWW '05), 2005. Der Datensatz ist für Forschungszwecke frei nutzbar, wenn diese Quelle genannt wird.
 
