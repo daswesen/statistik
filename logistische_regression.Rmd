@@ -1,0 +1,363 @@
+---
+title: 'Session 10: Logistische Regression'
+output:
+  html_document:
+    toc: true
+    number_section: true
+    toc_float: true # bitte auskommentieren, wenn ein Inhaltsverzeichnis links nicht erwünscht ist
+    df_print: paged
+---
+
+# Einführung
+
+```{r}
+# Laden des Titanic-Datensatzes
+library(titanic)
+library(tidyverse)
+data("titanic_train")
+titanic_train_backup <- titanic_train
+```
+
+## Ziel
+
+Die logistische Regression ist eine statistische Methode, die verwendet wird, um das Ergebnis einer binären abhängigen Variablen vorherzusagen. Dies kann beispielsweise bedeuten, vorherzusagen, ob eine Person überlebt hat oder nicht (0/1). Ein weiteres Ziel ist es, den Einfluss verschiedener unabhängiger Variablen auf die Wahrscheinlichkeit des Eintretens des Ereignisses zu bestimmen. Durch die Analyse der Koeffizienten der unabhängigen Variablen können wir verstehen, wie jede Variable die Wahrscheinlichkeit des Ergebnisses beeinflusst.
+
+## Warum ein Logarithmus?
+
+Ein Logarithmus ist die Umkehrung der Exponentialfunktion. Er sagt uns, wie oft eine Zahl (Basis) multipliziert werden muss, um eine andere Zahl zu erhalten.
+
+$$\log_2(8) = 3$$
+weil  
+
+$$2^3 = 8$$
+
+
+- Basis \( e \) (ungefähr 2.718)
+- Wird oft als \( \ln \) geschrieben.
+
+## Beispiel: Verwendung des Logarithmus zur Datenstauchung
+
+Angenommen, wir haben die folgenden Bevölkerungszahlen (in Millionen) für verschiedene Städte:
+
+- Stadt A: 1
+- Stadt B: 10
+- Stadt C: 100
+- Stadt D: 1000
+
+Diese Zahlen variieren stark. Wenn wir den natürlichen Logarithmus (\(\ln\)) auf diese Bevölkerungszahlen anwenden, erhalten wir:
+
+- \(\ln(1) = 0\)
+- \(\ln(10) \approx 2.3\)
+- \(\ln(100) \approx 4.6\)
+- \(\ln(1000) \approx 6.9\)
+
+Durch die Anwendung des Logarithmus haben wir die Daten gestaucht und die Spannweite reduziert:
+
+- Originale Bevölkerungszahlen: 1, 10, 100, 1000
+- Logarithmierte Bevölkerungszahlen: 0, 2.3, 4.6, 6.9
+
+## Warum ist das hilfreich?
+
+- **Handhabbarkeit**: Große Unterschiede in den Daten werden reduziert, was die Analyse erleichtert.
+- **Skalierung**: Logarithmierte Daten können einfacher visualisiert und interpretiert werden, besonders wenn wir mit Exponentialverteilungen oder sehr großen Zahlen arbeiten.
+- **Linearisierung**: In der logistischen Regression ermöglicht die Transformation von Wahrscheinlichkeiten in Log-Odds eine lineare Beziehung, die einfacher zu modellieren und zu analysieren ist.
+
+Hier ist ein Beispielcode in R, der zeigt, wie man Bevölkerungszahlen logarithmiert:
+
+```{r}
+
+# Bevölkerungszahlen (in Millionen)
+population <- c(1, 10, 100, 1000)
+
+# Logarithmierte Bevölkerungszahlen
+log_population <- log(population)
+
+# Ausgabe
+log_population
+```
+
+```{r}
+# Laden der notwendigen Bibliothek
+
+cities <- c("Stadt A", "Stadt B", "Stadt C", "Stadt D")
+
+# Logarithmierte Bevölkerungszahlen
+log_population <- log(population)
+
+# Erstellen eines Dataframes
+data <- data.frame(
+  Stadt = rep(cities, 2),
+  Population = c(population, log_population),
+  Transformation = rep(c("Original", "Log-Transformed"), each = length(cities))
+)
+
+# Plotten der Original- und Log-Transformed-Daten
+ggplot(data, aes(x = Stadt, y = Population, fill = Transformation)) +
+  geom_bar(stat = "identity", position = "dodge") +
+  facet_wrap(~ Transformation, scales = "free_y") +
+  labs(title = "Vergleich der Bevölkerungszahlen",
+       y = "Bevölkerung (in Millionen) / Log(Bewölkerung)",
+       x = "Stadt") +
+  theme_minimal()
+```
+
+
+## Anwendung
+
+Die logistische Regression findet in vielen Bereichen Anwendung, darunter:
+
+* **Medizinische Diagnosen**: Vorhersage von Krankheitswahrscheinlichkeiten basierend auf Patientendaten.
+* **Kreditwürdigkeitsprüfung**: Bewertung der Wahrscheinlichkeit, dass ein Kunde einen Kredit zurückzahlt.
+* **Marketing-Analysen**: Bestimmung der Wahrscheinlichkeit, dass ein Kunde auf eine Marketingkampagne reagiert.
+* **Epidemiologische Studien**: Untersuchung der Wahrscheinlichkeit des Auftretens von Krankheiten in verschiedenen Bevölkerungsgruppen.
+
+
+
+## Voraussetzungen
+
+Für die Durchführung einer logistischen Regression müssen bestimmte Voraussetzungen erfüllt sein:
+
+* **Binäre abhängige Variable**: Die abhängige Variable sollte binär sein (z.B. Überlebt/Nicht Überlebt, Ja/Nein).
+* **Unabhängige Variablen**: Diese können kontinuierlich (z.B. Alter, Einkommen) oder kategorial (z.B. Geschlecht, Bildungsniveau) sein.
+* **Datenbereinigung und -vorbereitung**: Eine sorgfältige Vorbereitung der Daten ist entscheidend, um zuverlässige und interpretierbare Ergebnisse zu erzielen. Dazu gehören die Handhabung fehlender Werte, die Umkodierung kategorialer Variablen und die Standardisierung kontinuierlicher Variablen.
+
+Durch die Einhaltung dieser Voraussetzungen und eine gründliche Datenvorbereitung stellen wir sicher, dass die logistische Regression robuste und aussagekräftige Ergebnisse liefert.
+
+
+
+```{r}
+
+# Datenvorbereitung
+titanic_train <- titanic_train %>%
+  select(Survived, Pclass, Sex, Age) %>%
+  na.omit()
+
+# Umwandlung der Variablen in Faktoren
+titanic_train$Sex <- as.factor(titanic_train$Sex)
+titanic_train$Pclass <- as.factor(titanic_train$Pclass)
+```
+
+# Logistisches Regressionsmodell in R
+
+## Verwendung der Funktion `glm()`
+
+Die Funktion `glm()` in R wird verwendet, um generalisierte lineare Modelle zu erstellen, einschließlich logistischer Regressionsmodelle. Hier sind die wichtigen Parameter und ihre Bedeutungen:
+
+### Parameter
+
+* **formula**: Diese beschreibt die Beziehung zwischen der abhängigen Variablen und den unabhängigen Variablen. Zum Beispiel `Survived ~ Pclass + Sex + Age`.
+* **data**: Der Datensatz, der zur Modellierung verwendet wird. In diesem Fall ist es der Titanic-Datensatz.
+* **family**: Die Verteilung und Link-Funktion. Für die logistische Regression verwenden wir `binomial`, was bedeutet, dass wir eine binäre abhängige Variable modellieren.
+
+### Ziel
+
+Das Ziel der logistischen Regression ist es, die Überlebenswahrscheinlichkeit (`Survived`) im Titanic-Datensatz zu modellieren. Dies wird erreicht, indem der Einfluss der unabhängigen Variablen (Pclass, Sex, Age) auf die Wahrscheinlichkeit des Überlebens analysiert wird.
+
+### Unabhängige Variablen
+
+* **Pclass**: Passagierklasse (1., 2. oder 3. Klasse)
+* **Sex**: Geschlecht des Passagiers (männlich oder weiblich)
+* **Age**: Alter des Passagiers
+
+Hier ist ein Beispielcode zur Erstellung eines logistischen Regressionsmodells in R:
+
+```{r}
+# Logistisches Regressionsmodell erstellen
+model <- glm(Survived ~ Pclass + Sex + Age, 
+             data = titanic_train, family = binomial)
+
+# Zusammenfassung des Modells anzeigen
+summary(model)
+```
+## Erklärung der Log-Odds
+
+### Was sind Log-Odds?
+
+* **Definition**:
+  * Log-Odds sind der natürliche Logarithmus der Odds.
+  * Odds = Verhältnis der Wahrscheinlichkeit, dass ein Ereignis eintritt, zur Wahrscheinlichkeit, dass es nicht eintritt.
+
+### Warum Log-Odds?
+
+* In der logistischen Regression machen Log-Odds aus einer nicht-linearen Beziehung eine lineare.
+* Das macht es einfacher, die Beziehung zwischen Variablen zu analysieren.
+
+## Beispiel
+
+Wahrscheinlichkeit \( p = 0.8 \) (80% Überlebenschance):
+
+\[ Odds = \frac{0.8}{0.2} = 4 \]
+
+Die Log-Odds sind dann:
+
+\[ Log-Odds = \ln(4) \approx 1.39 \]
+
+## Modellinterpretation
+
+Wichtige Ausgaben bei der Modellzusammenfassung:
+
+* **Estimate (Schätzer)**: Log-Odds-Veränderung für eine Einheit Veränderung der unabhängigen Variable
+* **Std. Error (Standardfehler)**: Genauigkeit des Schätzers
+* **z value (z-Wert)**: Teststatistik-Wert (Abstand vom Nullhypothesewert)
+* **Pr(>|z|) (p-Wert)**: Signifikanz des Koeffizienten (kleinere p-Werte < 0.05 signifikant)
+
+Interpretation der Koeffizienten:
+
+* **Positiver Schätzwert**: Erhöht Überlebenswahrscheinlichkeit
+* **Negativer Schätzwert**: Verringert Überlebenswahrscheinlichkeit
+* **Intercept**: Log-Odds des Überlebens für Referenzkategorien der unabhängigen Variablen
+
+Beispiel-Interpretationen:
+
+* **Sexmale**: Negativer Koeffizient, Männer geringere Überlebenswahrscheinlichkeit
+* **Pclass3**: Negativer Koeffizient, dritte Klasse geringere Überlebenswahrscheinlichkeit
+
+Verständnis der Einflussfaktoren auf die Überlebenswahrscheinlichkeit und Signifikanz der Variablen
+
+```{r}
+# Wichtigste Ergebnisse interpretieren
+summary(model)$coefficients
+```
+### Intercept (3.77701265)
+- **Was es bedeutet**: Der Intercept repräsentiert die Log-Odds des Überlebens für die Referenzkategorien aller unabhängigen Variablen im Modell (erste Klasse, weiblich, Alter 0).
+- **Interpretation**: Wenn eine Person weiblich ist, in der ersten Klasse reist und 0 Jahre alt ist, betragen die Log-Odds des Überlebens 3.777.
+  - **Log-Odds**: Logarithmierter Wert der Odds.
+  - **Odds**: Verhältnis der Wahrscheinlichkeit des Überlebens zur Wahrscheinlichkeit des Nicht-Überlebens.
+  - **Berechnung der Odds**: \( e^{3.777} \approx 43.7 \). Dies bedeutet, dass die Odds des Überlebens für diese Referenzperson etwa 43.7:1 betragen.
+
+### Pclass2 (-1.30979927)
+- **Was es bedeutet**: Der Koeffizient für Pclass2 repräsentiert die Änderung der Log-Odds des Überlebens für Passagiere in der zweiten Klasse im Vergleich zur ersten Klasse.
+- **Interpretation**: Passagiere in der zweiten Klasse haben um 1.31 niedrigere Log-Odds des Überlebens im Vergleich zu Passagieren in der ersten Klasse.
+  - **Berechnung der Odds**: Die Odds ändern sich um den Faktor \( e^{-1.31} \approx 0.27 \). Dies bedeutet, dass die Odds des Überlebens für Passagiere in der zweiten Klasse etwa 0.27-mal so groß sind wie die der ersten Klasse.
+
+### Pclass3 (-2.58062532)
+- **Was es bedeutet**: Der Koeffizient für Pclass3 repräsentiert die Änderung der Log-Odds des Überlebens für Passagiere in der dritten Klasse im Vergleich zur ersten Klasse.
+- **Interpretation**: Passagiere in der dritten Klasse haben um 2.58 niedrigere Log-Odds des Überlebens im Vergleich zu Passagieren in der ersten Klasse.
+  - **Berechnung der Odds**: Die Odds ändern sich um den Faktor \( e^{-2.58} \approx 0.08 \). Dies bedeutet, dass die Odds des Überlebens für Passagiere in der dritten Klasse etwa 0.08-mal so groß sind wie die der ersten Klasse.
+
+### Sexmale (-2.52278092)
+- **Was es bedeutet**: Der Koeffizient für Sexmale repräsentiert die Änderung der Log-Odds des Überlebens für männliche Passagiere im Vergleich zu weiblichen Passagieren.
+- **Interpretation**: Männliche Passagiere haben um 2.52 niedrigere Log-Odds des Überlebens im Vergleich zu weiblichen Passagieren.
+  - **Berechnung der Odds**: Die Odds ändern sich um den Faktor \( e^{-2.52} \approx 0.08 \). Dies bedeutet, dass die Odds des Überlebens für männliche Passagiere etwa 0.08-mal so groß sind wie die für weibliche Passagiere.
+
+### Age (-0.03698527)
+- **Was es bedeutet**: Der Koeffizient für Age repräsentiert die Änderung der Log-Odds des Überlebens für jedes zusätzliche Jahr des Alters.
+- **Interpretation**: Für jedes zusätzliche Jahr des Alters sinken die Log-Odds des Überlebens um 0.037.
+  - **Berechnung der Odds**: Die Odds ändern sich um den Faktor \( e^{-0.037} \approx 0.96 \). Dies bedeutet, dass mit jedem zusätzlichen Lebensjahr die Odds des Überlebens um etwa 4% abnehmen (da 1 - 0.96 = 0.04 oder 4%).
+
+### Zusammengefasst:
+- Die Log-Odds sind nicht direkt interpretierbar als einfache Verhältnisse. Sie müssen exponentiert werden (\( e^x \)), um die tatsächlichen Odds zu erhalten.
+- Positive Log-Odds erhöhen die Überlebenswahrscheinlichkeit, während negative Log-Odds diese verringern.
+- Die Koeffizienten zeigen, um wie viel sich die Log-Odds des Überlebens ändern, wenn sich die unabhängige Variable um eine Einheit ändert.
+
+# Vorhersagen mit dem Modell
+
+Verwendung der Funktion predict() zur Erstellung von Vorhersagen. Parameter:
+
+* model: Das erstellte logistische Regressionsmodell
+* type = "response": Rückgabe der Wahrscheinlichkeiten
+
+Vorhersage-Werte:
+
+* Berechnete Wahrscheinlichkeiten des Überlebens
+* Kontinuierliche Werte zwischen 0 und 1
+
+Klassifizierung der Vorhersagen:
+
+* Schwellenwert 0.5 zur Binärklassifikation
+* ifelse()-Funktion: Wahrscheinlichkeiten > 0.5 als 1 (Überlebt), sonst 0 (Nicht überlebt)
+
+```{r}
+# Vorhersagen erstellen
+predictions <- predict(model, type = "response")
+
+# Vorhersagen als binäre Werte klassifizieren
+predicted_classes <- ifelse(predictions > 0.5, 1, 0)
+```
+
+# Modellbewertung
+
+---
+
+**Konfusionsmatrix**
+
+Die Konfusionsmatrix ist ein zentrales Werkzeug zur Bewertung der Leistung eines Klassifikationsmodells. Sie bietet eine tabellarische Darstellung der tatsächlichen Klassen gegenüber den vom Modell vorhergesagten Klassen. Die Matrix besteht aus vier Feldern:
+- **True Positives (TP)**: Korrekt vorhergesagte positive Fälle
+- **True Negatives (TN)**: Korrekt vorhergesagte negative Fälle
+- **False Positives (FP)**: Fälschlicherweise als positiv vorhergesagte Fälle
+- **False Negatives (FN)**: Fälschlicherweise als negativ vorhergesagte Fälle
+
+Durch den Vergleich der vorhergesagten Klassen mit den tatsächlichen Klassen können verschiedene Leistungsmetriken berechnet werden:
+
+- **Genauigkeit (Accuracy)**: Der Anteil der korrekt vorhergesagten Beobachtungen an allen Beobachtungen.
+  \[
+  \text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+  \]
+
+- **Sensitivität (Recall oder True Positive Rate)**: Der Anteil der korrekt vorhergesagten positiven Beobachtungen an allen tatsächlichen positiven Beobachtungen.
+  \[
+  \text{Sensitivität} = \frac{TP}{TP + FN}
+  \]
+
+- **Spezifität (True Negative Rate)**: Der Anteil der korrekt vorhergesagten negativen Beobachtungen an allen tatsächlichen negativen Beobachtungen.
+  \[
+  \text{Spezifität} = \frac{TN}{TN + FP}
+  \]
+
+- **Präzision (Precision)**: Der Anteil der korrekt vorhergesagten positiven Beobachtungen an allen vorhergesagten positiven Beobachtungen.
+  \[
+  \text{Präzision} = \frac{TP}{TP + FP}
+  \]
+
+- **F1-Score**: Das harmonische Mittel von Präzision und Sensitivität. Diese Metrik ist besonders nützlich bei unbalancierten Datensätzen.
+  \[
+  \text{F1-Score} = 2 \times \frac{\text{Präzision} \times \text{Sensitivität}}{\text{Präzision} + \text{Sensitivität}}
+  \]
+
+**ROC-Kurve und AUC**
+
+- **ROC-Kurve (Receiver Operating Characteristic)**:
+  Die ROC-Kurve ist ein grafisches Werkzeug zur Bewertung der Modellleistung über verschiedene Schwellenwerte hinweg. Sie zeigt die True Positive Rate (Sensitivität) gegen die False Positive Rate (1 - Spezifität) für verschiedene Schwellenwerte. Eine gut performende Kurve steigt schnell zu hohen Sensitivitätswerten an und bleibt nahe der oberen linken Ecke.
+
+- **AUC (Area Under Curve)**:
+  Die Fläche unter der ROC-Kurve (AUC) quantifiziert die Gesamtleistung des Modells. Der Wertebereich reicht von 0.5 (zufällige Vorhersage) bis 1.0 (perfekte Vorhersage). Eine höhere AUC deutet auf ein besseres Modell hin.
+
+**Interpretation der Ergebnisse**
+
+Ein Modell mit hoher Genauigkeit, Sensitivität und AUC wird als gut funktionierend angesehen. Es ist jedoch wichtig, die Fehlklassifikationen zu analysieren, um das Modell weiter zu verbessern. Dazu gehört:
+
+- **Untersuchung der Fehlklassifikationen**: Analyse der Fälle, in denen das Modell falsch lag.
+- **Identifikation von Mustern**: Erkennung von Mustern oder Eigenschaften, die zu Fehlklassifikationen führen.
+- **Anpassung des Modells oder der Datenvorverarbeitung**: Verbesserung des Modells oder der Datenvorverarbeitung, um die Modellleistung zu steigern.
+
+Beispielcode zur Erstellung einer Konfusionsmatrix und zur Berechnung der ROC-Kurve und AUC:
+
+
+```{r}
+# Konfusionsmatrix berechnen
+table(titanic_train$Survived, predicted_classes)
+
+# ROC-Kurve und AUC
+library(pROC)
+roc_curve <- roc(titanic_train$Survived, predictions)
+plot(roc_curve)
+auc(roc_curve)
+```
+
+# Praktischer Tipp: Datenstandardisierung
+
+Zweck:
+Die Datenstandardisierung dient dazu, die Vergleichbarkeit der Variablen zu erhöhen, insbesondere bei kontinuierlichen Variablen, die unterschiedliche Skalen aufweisen. In vielen Datensätzen können verschiedene kontinuierliche Variablen unterschiedliche Einheiten und Größenordnungen haben, was zu Problemen bei der Modellbildung führen kann. Zum Beispiel kann die Variable “Alter” in Jahren gemessen werden, während die Variable “Einkommen” in Tausenden von Euro gemessen wird. Diese Unterschiede in den Skalen können dazu führen, dass einige Variablen einen übermäßigen Einfluss auf das Modell haben, während andere Variablen weniger beachtet werden.
+
+Methode:
+Um dieses Problem zu lösen, werden die kontinuierlichen Variablen zentriert und skaliert. Dies bedeutet, dass für jede Variable der Mittelwert subtrahiert und anschließend durch die Standardabweichung dividiert wird. Durch diese Transformation wird jede Variable auf eine Standardskala gebracht, bei der der Mittelwert Null und die Standardabweichung Eins beträgt. Dies wird auch als Standardisierung oder Z-Transformation bezeichnet.
+
+Der Vorteil dieser Methode ist, dass alle Variablen nun in vergleichbaren Einheiten vorliegen, was die Interpretation der Regressionskoeffizienten erleichtert und das Modell robuster gegenüber Skaleneffekten macht. Zudem verbessert die Standardisierung oft die numerische Stabilität der Modellschätzung.
+	
+```{r}
+# Beispielcode zur Standardisierung
+titanic_scaled <- titanic_train_backup %>%
+  mutate(Age = scale(Age),
+         Fare = scale(Fare))
+```
+

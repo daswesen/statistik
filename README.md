@@ -11,6 +11,7 @@ Stand: Sommersemester 2026. Das Repository wird nicht weiter aktualisiert.
 | `Statistik_Seminar.qmd` | Folien aller Sitzungen (Quarto, Ausgabe als PowerPoint) |
 | `notebook.Rmd` | Notebook, das im Kurs live mitgeschrieben wird |
 | `titanic_beispiel.Rmd` | Beispiel für ein Referats-Notebook |
+| `logistische_regression.Rmd` | Notebook zur logistischen Regression (Titanic-Daten) |
 | `data/` | Datensätze (`titanic.csv`, `Wohnungen_mit_Energieeffizienz.csv`, Book-Crossing als `BX-*.csv.gz`) |
 | `images/` | Abbildungen für die Folien |
 | `admin/` | Checkliste für die Referate |
@@ -47,7 +48,7 @@ Gerenderte Dateien (`.pptx`, `.html`) liegen nicht im Repository, sie werden aus
 ```r
 install.packages(c("tidyverse", "knitr", "rmarkdown", "broom", "scales",
                    "corrplot", "rstatix", "reshape2", "scatterplot3d",
-                   "ggalluvial", "treemapify", "titanic", "nycflights23"))
+                   "ggalluvial", "treemapify", "titanic", "nycflights23", "pROC"))
 ```
 
 ## Rendern
@@ -59,6 +60,7 @@ quarto render Statistik_Seminar.qmd          # erzeugt Statistik_Seminar.pptx
 ```r
 rmarkdown::render("notebook.Rmd")            # erzeugt notebook.html
 rmarkdown::render("titanic_beispiel.Rmd")    # erzeugt titanic_beispiel.html
+rmarkdown::render("logistische_regression.Rmd")
 ```
 
 ## Book-Crossing-Daten
@@ -92,7 +94,6 @@ R, RStudio und tidyverse:
 - [dplyr-Cheat-Sheet](https://nyu-cdsc.github.io/learningr/assets/data-transformation.pdf)
 - [Beschreibung des Datensatzes nycflights23](https://cran.r-project.org/web/packages/nycflights23/nycflights23.pdf)
 - Video: [Hadley Wickham, "Express yourself with R"](https://www.youtube.com/watch?v=wki0BqlztCo)
-- [Vorlage logistische Regression (.rmd)](https://tom.alby.de/wp-content/uploads/2024/06/logistic-regression.rmd)
 
 Videos zur Wiederholung:
 
