@@ -9,7 +9,7 @@ output:
 
 Ihr Referat basiert auf einem Notebook.
 
-## Session 2
+## Sitzung 2
 
 ```{r}
 mtcars
@@ -66,7 +66,7 @@ plot(mtcars)
 ```
 
 
-## Session 3
+## Sitzung 3
 
 ```{r}
 library(readr)

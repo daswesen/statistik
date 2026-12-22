@@ -2486,7 +2486,7 @@ ggplot(treemap_data, aes(area = value, fill = category, label = subcategory)) +
 
 ![](images/pie-chart.png)
 
-# Session 9: Kognitive Verzerrungen
+# Sitzung 9: Kognitive Verzerrungen
 
 ## Bestätigungsfehler
 
