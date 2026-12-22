@@ -2,6 +2,8 @@
 
 Kursmaterial zum Seminar "Statistik für die Angewandte Forschung" an der HAW Hamburg: Folien, Notebooks, Datensätze und Unterlagen zu den Referaten. Der Kurs führt ohne Vorkenntnisse in R und in statistische Methoden ein, mit Blick auf Forschungsprojekte und Bachelorarbeiten.
 
+Stand: Sommersemester 2026. Das Repository wird nicht weiter aktualisiert.
+
 ## Inhalt des Repositories
 
 | Pfad | Inhalt |
@@ -67,39 +69,14 @@ Quelle: Cai-Nicolas Ziegler, Sean M. McNee, Joseph A. Konstan, Georg Lausen: "Im
 
 ## Prüfungsleistung
 
-Im Stand dieser Folien ist die Prüfungsleistung ein Referat, das mit einem R-Notebook gehalten wird. Details stehen in den Folien zur ersten Sitzung und in `admin/checkliste_referate.pdf`.
+Die Prüfungsleistung ist ein Referat, das mit einem R-Notebook gehalten wird. Details stehen in den Folien zur ersten Sitzung und in `admin/checkliste_referate.pdf`. `titanic_beispiel.Rmd` zeigt, wie ein solches Notebook aussehen kann.
 
-In früheren Durchgängen war die Prüfungsleistung eine Hausarbeit als R-Markdown-Notebook. Die folgenden Unterlagen stammen aus dieser Form und lassen sich auf Referats-Notebooks übertragen.
+Hinweise für das Notebook:
 
-### Checkliste vor der Abgabe
-
-- Das Notebook läuft vollständig durch: RStudio neu starten, Arbeitsumgebung leeren, alles ausführen. Fehler führen zu Punktabzug.
+- Es läuft vollständig durch: RStudio neu starten, Arbeitsumgebung leeren, alles ausführen
 - Keine absoluten Dateipfade
-- Abzugeben sind mindestens die geknittete HTML-Datei, die Rmd-Datei und die Daten, sofern sie nicht aus dem Netz geladen werden
-- Optional: Chat-Protokoll, falls ein Sprachmodell wie ChatGPT genutzt wurde
-
-### Bewertungskriterien Hausarbeit (100 Punkte)
-
-| Kriterium | Punkte |
-|-----------|--------|
-| Code-Ausführung | 10 |
-| Code-Kommentierung | 10 |
-| Dokumentation des Denkprozesses | 20 |
-| Verwendung der richtigen statistischen Methoden | 30 |
-| Genauigkeit der Code-Ergebnisse | 30 |
-
-Die Abstufungen je Kriterium und die Umrechnung von Punkten in Noten stehen auf der [Homepage zum Kurs](https://tom.alby.de/lehre/statistik-seminar/).
-
-### Beispiele und Vorlagen
-
-- [Beispiel-Hausarbeit, Master HU Berlin](https://tom.alby.de/analysis/hausarbeit.html)
-- [Beispiel-Hausarbeit, Bachelor HAW Hamburg](https://tom.alby.de/analysis/Hausarbeit_DoctorWho_Bachelor.html)
-- [Vorlage logistische Regression (.rmd)](https://tom.alby.de/wp-content/uploads/2024/06/logistic-regression.rmd)
-- `titanic_beispiel.Rmd` in diesem Repository
 
 ## Weitere Materialien
-
-Die [Homepage zum Kurs](https://tom.alby.de/lehre/statistik-seminar/) bündelt die Materialien für Studierende.
 
 Interaktive Werkzeuge und Nachschlagen:
 
@@ -115,6 +92,7 @@ R, RStudio und tidyverse:
 - [dplyr-Cheat-Sheet](https://nyu-cdsc.github.io/learningr/assets/data-transformation.pdf)
 - [Beschreibung des Datensatzes nycflights23](https://cran.r-project.org/web/packages/nycflights23/nycflights23.pdf)
 - Video: [Hadley Wickham, "Express yourself with R"](https://www.youtube.com/watch?v=wki0BqlztCo)
+- [Vorlage logistische Regression (.rmd)](https://tom.alby.de/wp-content/uploads/2024/06/logistic-regression.rmd)
 
 Videos zur Wiederholung:
 
