@@ -1,8 +1,25 @@
+# R / RStudio
 .Rproj.user
 .Rhistory
+.Rhistory.bak
 .RData
 .Ruserdata
 .positai
 statistik.Rproj
-data/Archiv
+
+# macOS
 .DS_Store
+
+# Build-Ergebnisse (werden aus .qmd / .Rmd erzeugt)
+*.pptx
+*.html
+*.pdf
+!admin/*.pdf
+*_files/
+*_cache/
+*.tex
+*.log
+*.bak
+
+# Große Rohdaten, nicht im Repo (siehe README)
+data/Archiv
