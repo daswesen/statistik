@@ -501,11 +501,11 @@ arrange(summarise(group_by(flights, carrier), n = n()), desc(n))
 
 ::::: columns
 ::: {.column width="50%"}
-![](images/schulden1.png)
+![](images/schulden1.jpg)
 :::
 
 ::: {.column width="50%"}
-![](images/schulden2.png)
+![](images/schulden2.jpg)
 :::
 :::::
 
@@ -559,7 +559,7 @@ arrange(summarise(group_by(flights, carrier), n = n()), desc(n))
 
 ## Auch die MOPO...
 
-![](images/Bildschirmfoto%202025-05-09%20um%2011.34.35.png)
+![](images/screenshot-2025-05-09.png)
 
 ## Typisch / ungewöhnlich / unmöglich
 
