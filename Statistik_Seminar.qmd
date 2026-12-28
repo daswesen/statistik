@@ -511,7 +511,7 @@ arrange(summarise(group_by(flights, carrier), n = n()), desc(n))
 
 ## Im Durchschnitt haben Sie...
 
-![](images/schuldenuhr.jpg)
+![Quelle: welt.de, 19.01.2023; Foto: Bertold Fabricius](images/schuldenuhr-welt.jpg)
 
 ## Warum sind statistische Kennzahlen wichtig?
 
