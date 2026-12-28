@@ -513,7 +513,7 @@ arrange(summarise(group_by(flights, carrier), n = n()), desc(n))
 
 ::::: columns
 ::: {.column width="50%"}
-![](images/schulden1.jpg)
+![Stand 11/2022: rund 49 Mrd. € Schulden, rund 228 Mrd. € Vermögen. Quelle: FSRK, nach Lucke (2022)](images/schulden1.jpg)
 :::
 
 ::: {.column width="50%"}
